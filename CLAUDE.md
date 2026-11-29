@@ -1300,6 +1300,11 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   solo cambian 28/11 → 00:02–09:03 (15/286/114/126, VFC 94,7, FCR 58) y 17/11 fin 07:53 → 08:11 (WHOOP 08:11); inicio MAE 3,03 → 1,49, fin 4,35 → 2,76 (34 noches con
   WHOOP sin editar). Pablo y Nico iguales. Recuperación 28/11: con VFC/FCR de WHOOP 73 (W 74), app 70. 27/11 (38.ª): 23:30–08:09 (W 23:29–08:09), 16/318/119/67,
   VFC 88,6 (89,5), FCR 58, recuperación app 61 / fórmula con WHOOP 63 / WHOOP 59. `night_recalc_v29` / iOS 29.
+- **28→29/11 (40.ª referencia, película en el sofá 21:43–23:30 muy quieto, editada en las dos apps a 23:34–09:25)**: las DOS apps empezaron la noche ~21:43
+  (código real con todos los datos 21:25–10:03: giro 1,4, 60 s quieto, pulso 57–68 = igual que dormido → no se distingue; WHOOP tampoco). WHOOP (API, editada)
+  22:34:56Z–08:25:42Z, 28/370/112/81, VFC 108,19, FCR 58, resp 13,58, recuperación 87. PulseApp con la edición (check/n29/e): 49/319/102/122, VFC 109,6, FCR 58
+  → recuperación 86; sin editar VFC 97,2, FCR 59 → 73. Con la VFC/FCR de WHOOP la fórmula da 85. Fin sin editar 10:02 (W 09:25): tumbado quieto tras cambiar de
+  postura a las 09:26, pulso +4–6 (como 26/10 y 15/11); la orientación de la muñeca NO sirve de pista (dormido también cambia: 07:10–07:50 gy 0,95). Sin cambio de código.
 
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
