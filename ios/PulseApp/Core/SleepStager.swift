@@ -466,26 +466,37 @@ enum SleepStager {
         while end > start && st[end - 1] == awake { end -= 1 }
         // 1/11 (igual que Android): un despertar de ≥ 5 min seguido de < 30 min "dormido" al final = remolonear despierto:
         // la noche acaba en ese despertar (31/10→1/11: 10:37 → 10:11, WHOOP 10:12). Las otras 15 noches no cambian.
-        while true {
-            var s = end
-            while s > start && st[s - 1] != awake { s -= 1 }
-            if s <= start { break }
-            var a = s
-            while a > start && st[a - 1] == awake { a -= 1 }
-            if a > start && end - s < finalDozeMax && s - a >= finalWakeMin { end = a } else { break }
+        // 29/11 (igual que Android): los despertares cortos de en medio no paran la búsqueda; cuenta el rato dormido total tras el despertar.
+        do {
+            var e = end, doze = 0
+            while true {
+                var s = e
+                while s > start && st[s - 1] != awake { s -= 1 }
+                doze += e - s
+                if s <= start || doze >= finalDozeMax { break }
+                var a = s
+                while a > start && st[a - 1] == awake { a -= 1 }
+                if a <= start { break }
+                if s - a >= finalWakeMin { end = a; doze = 0 }
+                e = a
+            }
         }
         guard let hr = hr, let gyro = gyro, let steps = steps else { return (start, end) }
         // 7/11 (igual que Android): tumbado despierto en la cama antes de dormirse (giros pequeños de muñeca ≥ 15 % de los minutos)
         // seguido de un despertar ≥ 5 min en los primeros 40 min → la noche empieza después (23:02 → 23:40, WHOOP 23:39).
         if !keepStart {
-            var j = start
-            while j < end && st[j] != awake { j += 1 }
-            if j < end && j - start < onsetPreMax {
+            // 29/11 (igual que Android): vale cualquier despertar ≥ 5 min que empiece en los primeros 40 min (se queda el último)
+            var j = start, newStart = start
+            while true {
+                while j < end && st[j] != awake { j += 1 }
+                if j >= end || j - start >= onsetPreMax { break }
                 var k = j
                 while k < end && st[k] == awake { k += 1 }
                 let fid = (start..<j).filter { gyro[off + $0] >= fidgetGyro }.count
-                if k - j >= onsetWakeMin && k < end && Double(fid) >= onsetFidget * Double(j - start) { start = k }
+                if k - j >= onsetWakeMin && k < end && Double(fid) >= onsetFidget * Double(j - start) { newStart = k }
+                j = k
             }
+            start = newStart
         }
         // 7/11 (igual que Android): despierto y quieto en la cama al final (con el móvil): el pulso se queda ≥ 7 lpm por encima de la
         // media hora de antes desde un giro/paso/despertar hasta el final (≥ 10 min) → la noche acaba ahí (09:48 → 09:17, WHOOP 09:19).

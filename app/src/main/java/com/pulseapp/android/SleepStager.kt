@@ -516,13 +516,22 @@ object SleepStager {
         while (end > start && st[end - 1] == AWAKE) end--
         // 1/11: un despertar de ≥ FINAL_WAKE_MIN min seguido de < FINAL_DOZE_MAX min "dormido" al final = remolonear en la cama
         // despierto: la noche acaba en ese despertar (31/10→1/11: 10:37 → 10:11, WHOOP 10:12). Las otras 15 noches no cambian.
-        while (true) {
-            var s = end
-            while (s > start && st[s - 1] != AWAKE) s--
-            if (s <= start) break
-            var a = s
-            while (a > start && st[a - 1] == AWAKE) a--
-            if (a > start && end - s < FINAL_DOZE_MAX && s - a >= FINAL_WAKE_MIN) end = a else break
+        // 29/11: los despertares cortos de en medio ya no paran la búsqueda; cuenta todo el rato "dormido" que queda tras el despertar.
+        // 28/11: 09:03–09:07 despierto, 6 min dormitando, 3 min despierto, 23 min tumbado → la noche seguía hasta 09:39 (WHOOP 09:03).
+        // 44 noches: solo cambian 28/11 (09:39 → 09:03) y 17/11 (07:53 → 08:11, WHOOP 08:11); fin MAE 4,35 → 2,76 min. Pablo y Nico iguales.
+        run {
+            var e = end; var doze = 0
+            while (true) {
+                var s = e
+                while (s > start && st[s - 1] != AWAKE) s--
+                doze += e - s
+                if (s <= start || doze >= FINAL_DOZE_MAX) break
+                var a = s
+                while (a > start && st[a - 1] == AWAKE) a--
+                if (a <= start) break
+                if (s - a >= FINAL_WAKE_MIN) { end = a; doze = 0 }
+                e = a
+            }
         }
         if (hr == null || gyro == null || steps == null) return start to end
         // 7/11: tumbado DESPIERTO en la cama antes de dormirse (con el móvil): quieto, pero la muñeca hace movimientos pequeños.
@@ -530,14 +539,20 @@ object SleepStager {
         // tienen giro ≥ FIDGET_GYRO, la noche empieza después de ese despertar. 7/11: 23:02 → 23:40 (WHOOP 23:39; antes 21 % de minutos
         // con giro). Las otras 21 noches (16/10→6/11) no cambian: su tramo previo tiene 0–10 % (26/10 y 5/11, despertar de 6 y 11 min, 0 y 3 %).
         if (!keepStart) run {
-            var j = start
-            while (j < end && st[j] != AWAKE) j++
-            if (j < end && j - start < ONSET_PRE_MAX) {
+            // 29/11: vale CUALQUIER despertar ≥ ONSET_WAKE_MIN que empiece en los primeros ONSET_PRE_MAX min (se queda el último): 27/11
+            // tumbado 23:09–23:34 (giros en el 23 % de los minutos), despertar corto 23:26–28 y despierto 23:35–00:01 → antes solo miraba
+            // el primero (3 min) y empezaba a las 23:09 (WHOOP 00:01) → ahora 00:02. 44 noches: solo cambia esa; inicio MAE 3,03 → 1,49.
+            var j = start; var newStart = start
+            while (true) {
+                while (j < end && st[j] != AWAKE) j++
+                if (j >= end || j - start >= ONSET_PRE_MAX) break
                 var k = j
                 while (k < end && st[k] == AWAKE) k++
                 val fid = (start until j).count { gyro[off + it] >= FIDGET_GYRO }
-                if (k - j >= ONSET_WAKE_MIN && k < end && fid >= ONSET_FIDGET * (j - start)) start = k
+                if (k - j >= ONSET_WAKE_MIN && k < end && fid >= ONSET_FIDGET * (j - start)) newStart = k
+                j = k
             }
+            start = newStart
         }
         // 7/11: despierto en la cama al final, quieto con el móvil (09:19 → 09:48, WHOOP 09:19): el pulso se queda ≥ END_HR_RISE lpm por
         // encima de la media hora de antes desde un giro/paso/despertar hasta el final (≥ END_HR_MIN min) → la noche acaba ahí.

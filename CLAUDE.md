@@ -1292,6 +1292,15 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   26/11 1,4 → 9,9 (W 10), 4/11 6,2 → 11,5 (9,3), 20/10 0,4 → 2,4 (5,0), 12/11 1,0 → 3,1 (4,1). Solo cambia el sueño (día y sin actividad igual).
   stress_days.csv v4.
 
+- **27→28/11 (39.ª referencia, tumbado despierto en la cama al acostarse y al levantarse)**: WHOOP (API) 23:01:41Z–08:03:19Z (00:01–09:03), dormido 8:28,
+  33/282/119/108, 13 despertares, 95 %, VFC 96,01, FCR 57, resp 13,42, calificación 90, recuperación 74. Antes PulseApp 23:09–09:39 (53/371/77/130, VFC 97,6, FCR 59):
+  23:09–23:34 quieto con giros (23 % de minutos ≥ 3 °/s), despertar de 3 min 23:26–28 y despierto 23:35–00:01; al final despierto 09:03–09:07, dormita, 09:14–16 despierto
+  y tumbado hasta 09:39. **Arreglo (29/11, Android + iOS `trimBounds`)**: inicio → vale cualquier despertar ≥ 5 min que empiece en los primeros 40 min (antes solo el
+  primero); fin → los despertares cortos no paran la búsqueda hacia atrás (cuenta el dormido total tras el despertar ≥ 5 min, < 30). 44 noches (check/n28, base/new.csv):
+  solo cambian 28/11 → 00:02–09:03 (15/286/114/126, VFC 94,7, FCR 58) y 17/11 fin 07:53 → 08:11 (WHOOP 08:11); inicio MAE 3,03 → 1,49, fin 4,35 → 2,76 (34 noches con
+  WHOOP sin editar). Pablo y Nico iguales. Recuperación 28/11: con VFC/FCR de WHOOP 73 (W 74), app 70. 27/11 (38.ª): 23:30–08:09 (W 23:29–08:09), 16/318/119/67,
+  VFC 88,6 (89,5), FCR 58, recuperación app 61 / fórmula con WHOOP 63 / WHOOP 59. `night_recalc_v29` / iOS 29.
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
