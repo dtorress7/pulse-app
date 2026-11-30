@@ -1305,6 +1305,10 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   22:34:56Z–08:25:42Z, 28/370/112/81, VFC 108,19, FCR 58, resp 13,58, recuperación 87. PulseApp con la edición (check/n29/e): 49/319/102/122, VFC 109,6, FCR 58
   → recuperación 86; sin editar VFC 97,2, FCR 59 → 73. Con la VFC/FCR de WHOOP la fórmula da 85. Fin sin editar 10:02 (W 09:25): tumbado quieto tras cambiar de
   postura a las 09:26, pulso +4–6 (como 26/10 y 15/11); la orientación de la muñeca NO sirve de pista (dormido también cambia: 07:10–07:50 gy 0,95). Sin cambio de código.
+- **29→30/11 (41.ª referencia, editada en las dos apps a 23:30–08:06)**: WHOOP (API, inicio editado, fin automático) 22:30:57Z–07:06:34Z, 7/332/113/64, 4 despertares,
+  98,7 %, VFC 98,01, FCR 58, resp 13,53, calificación 90 (regularidad 78), recuperación 75. PulseApp sin editar 23:25–08:12 (app 23:25–08:13, 8:37, recuperación 71),
+  11/366/107/44, VFC 95,8; editada (check/n30b/e) 23:30–08:06, 11/354/108/44, VFC 95,7, FCR 58, resp 13,2 → recuperación 70. Con la VFC/FCR de WHOOP la fórmula
+  da 73 → −2 fórmula y −3 nuestra VFC. REM −20. Sin cambio de código.
 
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
