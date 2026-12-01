@@ -65,7 +65,7 @@ object SleepStager {
     private const val MIN_WINDOW_MINUTES = 90
     /** La noche empieza en el primer tramo de al menos estos minutos sin despertar (24/10: 15 → 10). */
     /** 20/11: 10 → 8. Noche 19→20/11: quieto 23:11–23:19 (9 min) y luego dos vueltas en la cama; con 10 el inicio pasaba a 23:27 (WHOOP 23:11). */
-    private const val ONSET_RUN = 8
+    private const val ONSET_RUN = 7   // 1/12: 8 → 7 (00:12–00:18 dormido y una vuelta a las 00:20 → empezaba 00:22, WHOOP 00:11)
     /** Tramo quieto antes de un cambio de postura que adelanta el inicio (24/10: 15 → 10; la noche 23→24 empezaba 15 min tarde).
      *  12/11: 10 → 9. Noche 11→12: quieto 23:31–23:39 (9 min), giro con 9 pasos a las 23:40, y PulseApp empezaba a las 23:42 (WHOOP 23:31).
      *  27 noches (check/n12, código real): solo cambia esa → 23:31, VFC 86,0 → 84,4 (W 82,1); con 8 sale igual. */

@@ -40,7 +40,7 @@ enum SleepStager {
 
     private static let minWindowMinutes = 90
     /// La noche empieza en el primer tramo de al menos estos minutos sin despertar (17/10).
-    private static let onsetRun = 8   // 24/10: 15 → 10; 20/11: 10 → 8 (igual que Android)
+    private static let onsetRun = 7   // 24/10: 15 → 10; 20/11: 10 → 8; 1/12: 8 → 7 (igual que Android)
     private static let minMotionCoverage = 0.6
     private static let gyroFloorRef: Float = 1.4, gyroFloorTol: Float = 0.3
     private static let gyroFloorMinN = 60
