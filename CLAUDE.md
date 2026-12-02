@@ -1314,6 +1314,9 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   y `trimBounds` pedía 8 min seguidos al principio → empezaba 00:22. **`ONSET_RUN` 8 → 7 (Android + iOS)**: de 46 noches (check/n01d, b8/b7.csv) solo cambia esta
   → 00:12–08:16, 35/298/91/61, VFC 85,9, FCR 59 → recuperación 55 (con 6 y 5 sale lo mismo; Pablo y Nico iguales). Con la VFC/FCR de WHOOP la fórmula da 55 → −4 es
   la fórmula. `night_recalc_v30` / iOS 30.
+- **1→2/12 (43.ª referencia, sin editar)**: WHOOP (API) 22:24:50Z–06:35:35Z (23:24–07:35), dormido 7:36, 34/294/103/60, 17 despertares, 94,6 %, VFC 78,53,
+  FCR 58, resp 13,44, calificación 87 (regularidad 79), recuperación 51. Código real (check/n02d): 23:25–07:34, 29/259/98/104, VFC 82,1, FCR 59 → recuperación 49.
+  Con la VFC/FCR de WHOOP la fórmula da 45 (−6); nuestra VFC +3,6 lo compensa. REM +44 / ligero −35. Sin cambio de código.
 
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
