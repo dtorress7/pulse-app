@@ -1318,6 +1318,15 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   FCR 58, resp 13,44, calificación 87 (regularidad 79), recuperación 51. Código real (check/n02d): 23:25–07:34, 29/259/98/104, VFC 82,1, FCR 59 → recuperación 49.
   Con la VFC/FCR de WHOOP la fórmula da 45 (−6); nuestra VFC +3,6 lo compensa. REM +44 / ligero −35. Sin cambio de código.
 
+- **Hugo (5/12, export de WHOOP 221 noches 17/04→2/12; check/hugo, NO subir sus datos)**: FCmáx 201 (entrenos), VFC mediana 86 (sd ln 0,37, la más
+  variable: tú 0,20, Pablo 0,11), FCR 48, duerme < 6 h en 71 noches, 67 siestas. Recuperación (hugo/H.kt, código real): general 7,33 (sesgo +4,9) →
+  calibración personal (se activa sola: CV 8,1 → 6,0; ajustar hasta 15/9 y probar 74 noches 7,2 → 6,7). Regla de dormir poco comprobada con alguien que no
+  se usó para ajustarla: < 5 h 15,0 → 8,8, 5–6 h 9,8 → 8,3, ≥ 6 h igual. Escalón 10–22/11 NO le va (como a Pablo). Desde mediados de noviembre VFC 85 → 45,
+  FCR 48 → 58, resp 15,5 → 17,8 (WHOOP 19–30).
+  **Deuda de sueño con tope (Android `SleepPlanner.DEBT_MAX` + iOS `debtMax` 127)**: WHOOP nunca pasa de 127 min (tú 1 vez, Pablo 29, Hugo 79). La regla
+  de jue–sáb 9/14 NO generaliza (con tope: tú 3,0 vs siempre 0,5 3,3 / siempre 9/14 6,5; Pablo 7,5 / 10,0 / 6,2; Hugo 6,9 / 11,6 / 3,3): cada persona tiene
+  su mayoría, no se sabe qué decide 0,5 o 9/14 (probado: día, falta, dormido, esfuerzo, deuda previa lineal). Se deja la regla de la semana (es la tuya).
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,

@@ -145,8 +145,11 @@ enum SleepPlanner {
     static func nextDebt(_ debtBefore: Int, base: Int, prevDayStrain: Double?, slept: Int?, nightDate: String? = nil) -> Int {
         guard let s = slept else { return debtBefore / 2 }
         let need = base + Formulas.sleepNeedFromStrain(prevDayStrain ?? 0) + debtBefore
-        return max(Int((Double(need - s) * debtFactor(nightDate)).rounded()), 0)
+        return min(max(Int((Double(need - s) * debtFactor(nightDate)).rounded()), 0), debtMax)
     }
+
+    /// Tope de la deuda (5/12, igual que Android): WHOOP nunca pasa de 127 min (tú 1 vez, Pablo 29, Hugo 79).
+    static let debtMax = 127
 
     /// Parte de lo que faltó dormir que pasa a la noche siguiente (22/11, igual que Android): 9/14 si la noche SIGUIENTE acaba en
     /// jueves, viernes o sábado, la mitad el resto (110 noches del export: error 2,00 → 1,79 min; API 9–22/11 4,94 → 0,32).

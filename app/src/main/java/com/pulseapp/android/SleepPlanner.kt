@@ -44,8 +44,11 @@ class SleepPlanner {
         fun nextDebt(debtBefore: Int, base: Int, prevDayStrain: Double?, slept: Int?, nightDate: String? = null): Int {
             if (slept == null) return debtBefore / 2
             val need = base + Formulas.sleepNeedFromStrain(prevDayStrain ?: 0.0) + debtBefore
-            return Math.round((need - slept) * debtFactor(nightDate)).toInt().coerceAtLeast(0)
+            return Math.round((need - slept) * debtFactor(nightDate)).toInt().coerceIn(0, DEBT_MAX)
         }
+
+        /** Tope de la deuda (5/12): WHOOP nunca pasa de 127 min (export: tú 1 vez, Pablo 29, Hugo 79; nunca más). */
+        const val DEBT_MAX = 127
 
         /**
          * Parte de lo que faltó dormir que pasa a la noche siguiente (22/11). WHOOP usa la mitad o 9/14 (0,643): con 110 noches del export,
