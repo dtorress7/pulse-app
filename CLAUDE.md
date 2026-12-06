@@ -1326,6 +1326,9 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   **Deuda de sueño con tope (Android `SleepPlanner.DEBT_MAX` + iOS `debtMax` 127)**: WHOOP nunca pasa de 127 min (tú 1 vez, Pablo 29, Hugo 79). La regla
   de jue–sáb 9/14 NO generaliza (con tope: tú 3,0 vs siempre 0,5 3,3 / siempre 9/14 6,5; Pablo 7,5 / 10,0 / 6,2; Hugo 6,9 / 11,6 / 3,3): cada persona tiene
   su mayoría, no se sabe qué decide 0,5 o 9/14 (probado: día, falta, dormido, esfuerzo, deuda previa lineal). Se deja la regla de la semana (es la tuya).
+  IA de WHOOP (5–6/12): deuda que queda tras la noche × 7/9 (a veces) o × 1 = deuda incorporada a la siguiente (9/14 × 7/9 = ½). Ejemplos: 24→25/11
+  18:22 → 14:17 (7/9), 2→3/12 30:45 → 23:55 (7/9), 1→2/12 3:45 → 3:45 y 3→4/12 2:37 → 2:37 (×1). Las dos con deuda previa 0, sin siestas, con actividad:
+  no da la condición ni confirma el tope. TEMA CERRADO hasta tener una pista nueva.
 
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
