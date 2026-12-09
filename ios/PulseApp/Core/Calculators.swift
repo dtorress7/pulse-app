@@ -324,10 +324,17 @@ enum NightMetrics {
     static func coverage(_ items: [(Int64, [Double])]) -> Double {
         let withRr = items.filter { !$0.1.isEmpty }
         guard withRr.count >= 2, let first = withRr.first, let last = withRr.last else { return 0 }
-        let span = Double(last.0 - first.0) + first.1.reduce(0, +)
+        _ = last
+        // 9/12 (igual que Android): los cortes de conexión (> 60 s sin lecturas) no cuentan como latidos perdidos.
+        var span = first.1.reduce(0, +)
+        for i in 1..<withRr.count {
+            let dt = Double(withRr[i].0 - withRr[i - 1].0)
+            span += dt <= coverageGapMs ? dt : withRr[i].1.reduce(0, +)
+        }
         let beats = withRr.reduce(0.0) { $0 + $1.1.reduce(0, +) }
         return span > 0 ? beats / span : 0
     }
+    static let coverageGapMs = 60_000.0
     static func rmssdAdjacent(_ items: [(Int64, [Double])], maxJump: Double) -> Double? {
         if coverage(items) >= fullCoverage { return MetricsCalculator.computeRMSSD(items.flatMap { $0.1 }, maxJump: maxJump) }
         var prev: Double? = nil

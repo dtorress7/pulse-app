@@ -1330,6 +1330,22 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   18:22 → 14:17 (7/9), 2→3/12 30:45 → 23:55 (7/9), 1→2/12 3:45 → 3:45 y 3→4/12 2:37 → 2:37 (×1). Las dos con deuda previa 0, sin siestas, con actividad:
   no da la condición ni confirma el tope. TEMA CERRADO hasta tener una pista nueva.
 
+- **7→8/12 (44.ª referencia, película tumbado desde las 21:30, editada en las dos apps a 23:15)**: WHOOP (API, editada) 22:15:28Z–07:41:51Z, dormido 9:01,
+  25/350/96/95, 95,6 %, VFC 90,73, FCR 55, resp 13,27, calificación 85 (regularidad 67), recuperación 68. PulseApp editada (check/n08d/e) 23:15–08:41, dormido 9:01,
+  26/380/103/58, VFC 88,6, FCR 56, resp 12,9 → app 59 (captura), calificación 86. Con la VFC/FCR de WHOOP la fórmula da 62 (−6). **Racha desde el 1/12**: con los
+  valores de WHOOP la fórmula sale −4, −6, −4, −3, −5, −3, −3, −6, −9 (1→9/12) → misma huella que el escalón del 10–22/11; si sigue, escalón nuevo desde el 1/12.
+- **8→9/12 (45.ª referencia, dos partidos de fútbol la víspera, editada a 22:44–07:51)**: WHOOP (API) 21:44:40Z–06:50:13Z, 23/397/82/44, 96,3 %, VFC 79,80, FCR 60,
+  resp 13,71, calificación 85, recuperación 52. **iOS cerró PulseApp a las 05:28 sin aviso** (el registro se corta en seco tras "🚶 Minuto" de las 05:28:04; no hubo
+  "♻️ iOS ha reabierto") hasta que el usuario la abrió a las 07:51 → 2 h 23 min sin pulso ni movimiento (WHOOP ya había descargado el historial). Igual el 3/12 a las 03:12.
+  Pedido: Ajustes → Privacidad → Análisis → Datos de análisis, buscar "PulseApp" o "JetsamEvent" de esas horas. Código real hasta 05:28: VFC 80,0, FCR 61, resp 13,8 (= WHOOP).
+  **Respiración con la noche editada sobre un corte (9/12, Android `NightMetrics.coverage` + iOS `Calculators.coverage`, `COVERAGE_GAP_MS` 60 s)**: la cobertura de
+  latidos contaba el corte de 2 h 23 min como latidos perdidos → < 0,9 → método de latidos sueltos → respiración 15,0 (W 13,7) → penalización −23 → recuperación 17 %
+  (captura; sin ella 43; WHOOP 52, con su VFC/FCR la fórmula da 43). Ahora los huecos > 60 s sin lecturas no cuentan: 13,8. Tus 47 noches 16/10→9/12 idénticas;
+  Pablo 19–21/11 y Nico 20 y 23/11 idénticos (siguen con el método de latidos sueltos). `night_recalc_v31` / iOS 31.
+  **Partidos 8/12**: WHOOP 2 fútbol (17:22–19:27 17,98, 1413 kcal; 19:56–20:57 11,48, 383 kcal); PulseApp UNO 17:21–20:29 (descanso 19:28–19:57 a 104–134 lpm),
+  18,78, 1850 kcal. Día: esfuerzo 18,89 (W 19,16), kcal 3296 (W 3319), pasos 17 281 (W 17 240). Probado partir una actividad con ≥ 15/20/25 min sin minutos intensos
+  (check/split/S.kt): parte bien la del 8/12 pero también el funcional 21/10, el pickleball 13/11 y el pádel 26/11, que en WHOOP son UNA → NO se aplica.
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,

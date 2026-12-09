@@ -125,11 +125,18 @@ object NightMetrics {
     fun coverage(items: List<Pair<Long, List<Double>>>): Double {
         val withRr = items.filter { it.second.isNotEmpty() }
         if (withRr.size < 2) return 0.0
-        val first = withRr.first(); val last = withRr.last()
-        val span = (last.first - first.first) + first.second.sum()
+        // 9/12: los cortes de conexión (> 60 s sin ninguna lectura) no cuentan como latidos perdidos. Noche 8→9/12 editada hasta las
+        // 07:51 con la app cerrada por iOS de 05:28 a 07:51: la cobertura bajaba a ~0,7, se usaba el método de latidos sueltos y la
+        // respiración salía 15,0 (WHOOP 13,7) → −23 de recuperación (17 % frente a 52 %).
+        var span = withRr.first().second.sum()
+        for (i in 1 until withRr.size) {
+            val dt = (withRr[i].first - withRr[i - 1].first).toDouble()
+            span += if (dt <= COVERAGE_GAP_MS) dt else withRr[i].second.sum()
+        }
         val beats = withRr.sumOf { it.second.sum() }
         return if (span > 0) beats / span else 0.0
     }
+    const val COVERAGE_GAP_MS = 60_000.0
 
     private const val STAGE_ARTIFACT = 0.30
     private const val STAGE_MIN_WINDOWS = 10
