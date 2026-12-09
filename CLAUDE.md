@@ -1345,6 +1345,12 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   **Partidos 8/12**: WHOOP 2 fútbol (17:22–19:27 17,98, 1413 kcal; 19:56–20:57 11,48, 383 kcal); PulseApp UNO 17:21–20:29 (descanso 19:28–19:57 a 104–134 lpm),
   18,78, 1850 kcal. Día: esfuerzo 18,89 (W 19,16), kcal 3296 (W 3319), pasos 17 281 (W 17 240). Probado partir una actividad con ≥ 15/20/25 min sin minutos intensos
   (check/split/S.kt): parte bien la del 8/12 pero también el funcional 21/10, el pickleball 13/11 y el pádel 26/11, que en WHOOP son UNA → NO se aplica.
+  **Por qué iOS cerró la app (9/12, informe PulseApp.cpu_resource_fatal 05:29)**: "cpu usage, Process killed: 48 s de CPU en 49 s (límite 80 % en 60 s)",
+  en segundo plano, memoria 116 → 320 MB. Causa: `HrLog.refreshCacheLocked` rehacía la caché de 3 días cada 12 h leyendo el hr_log ENTERO desde el byte 0
+  (126 MB, ~50 días). **Arreglo (iOS `HrLog`)**: al deslizar la ventana solo se filtra la memoria; al construirla (arranque) y en las lecturas largas
+  (`readings(from:to:)` fuera de la caché, `readings(in:)` de HomeData) se salta con búsqueda binaria (`HrLog.offsetBefore`) a 2 días antes
+  (`seekMarginMs`). Comprobado en Python con tu hr_log real: arranca en el MB 113,7 de 125,9 (lee ~10 veces menos), 0 líneas anteriores con hora
+  dentro de la ventana, retraso máximo de una línea del historial 3,1 h. Android no tiene este límite (servicio en primer plano).
 
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,

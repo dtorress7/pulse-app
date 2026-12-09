@@ -776,7 +776,8 @@ extension HrLog {
             return readings(from: lo, to: hi).filter { r in ranges.contains { $0.contains(r.timeMillis) } }
         }
         flush()
-        let r = HrLog.scan(url: url, fromOffset: 0, accept: { t in ranges.contains { $0.contains(t) } }).readings
+        let start = HrLog.offsetBefore(url: url, time: lo - HrLog.seekMarginMs)   // 9/12: saltar lo anterior a los tramos
+        let r = HrLog.scan(url: url, fromOffset: start, accept: { t in ranges.contains { $0.contains(t) } }).readings
         return HrLog.sortedUnique(r)
     }
 }

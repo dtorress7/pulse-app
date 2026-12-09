@@ -182,7 +182,9 @@ final class HrLog {
             refreshCacheLocked(cacheStart: cacheStart)
             result = cache.filter { $0.timeMillis >= from && $0.timeMillis <= to }
         } else {
-            result = HrLog.scan(url: url, fromOffset: 0, accept: { $0 >= from && $0 <= to }).readings
+            // 9/12: se empieza cerca de [from] (búsqueda binaria), no desde el principio del archivo
+            let start = HrLog.offsetBefore(url: url, time: from - HrLog.seekMarginMs)
+            result = HrLog.scan(url: url, fromOffset: start, accept: { $0 >= from && $0 <= to }).readings
         }
         lock.unlock()
         return HrLog.sortedUnique(result)
@@ -199,9 +201,17 @@ final class HrLog {
 
     private func refreshCacheLocked(cacheStart: Int64) {
         let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.uint64Value ?? 0
-        if !cacheValid || size < cacheOffset || cacheStart - cacheFrom > 12 * 3_600_000 {
+        // 9/12: iOS mató la app a las 05:28 (informe cpu_resource_fatal: 48 s de CPU en 49 s en segundo plano, límite 80 % en 60 s; memoria
+        // 116 → 320 MB). Cada 12 h la caché se rehacía leyendo el hr_log ENTERO (124 MB, ~50 días) desde el principio. Ahora:
+        // (1) al deslizar la ventana solo se quita lo viejo de la memoria (sin releer nada); (2) al construirla de cero se salta
+        // con búsqueda binaria a ~2 días antes de la ventana (el historial atrasado llega como mucho unas horas tarde).
+        if cacheValid && size >= cacheOffset && cacheStart - cacheFrom > 12 * 3_600_000 {
+            cache = cache.filter { $0.timeMillis >= cacheStart }
+            cacheFrom = cacheStart
+        }
+        if !cacheValid || size < cacheOffset {
             cache.removeAll()
-            cacheOffset = 0
+            cacheOffset = HrLog.offsetBefore(url: url, time: cacheStart - HrLog.seekMarginMs)
             cacheFrom = cacheStart
             cacheValid = true
         }
@@ -231,6 +241,46 @@ final class HrLog {
             out.append(r)
         }
         return out
+    }
+
+    /// Margen al saltar por el archivo: las lecturas del historial de la pulsera se escriben tarde (horas), nunca días.
+    static let seekMarginMs: Int64 = 2 * 86_400_000
+
+    /// Byte del principio de una línea tal que todo lo anterior en el archivo es más viejo que [time] (9/12). El archivo se escribe
+    /// en orden de llegada, casi ordenado por hora; búsqueda binaria mirando la hora de la primera línea completa tras cada punto.
+    /// Si algo falla, 0 (leer todo, como antes).
+    static func offsetBefore(url: URL, time: Int64) -> UInt64 {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return 0 }
+        defer { try? handle.close() }
+        let size = (try? handle.seekToEnd()) ?? 0
+        if size < 4 * 1024 * 1024 { return 0 }
+        // hora de la primera línea completa a partir de [pos] y el byte donde empieza
+        func lineAt(_ pos: UInt64) -> (Int64, UInt64)? {
+            try? handle.seek(toOffset: pos)
+            guard let data = try? handle.read(upToCount: 4096), !data.isEmpty else { return nil }
+            let b = [UInt8](data)
+            var i = 0
+            if pos > 0 { while i < b.count && b[i] != 10 { i += 1 }; i += 1 }
+            var tries = 0
+            while i < b.count && tries < 5 {
+                var e = i
+                while e < b.count && b[e] != 10 { e += 1 }
+                if e >= b.count { return nil }
+                var t: Int64? = nil
+                _ = parseLine(b, i, e, { v in t = v; return false })
+                if let t = t { return (t, pos + UInt64(i)) }
+                i = e + 1; tries += 1
+            }
+            return nil
+        }
+        var lo: UInt64 = 0, hi = size
+        while hi - lo > 64 * 1024 {
+            let mid = lo + (hi - lo) / 2
+            guard let (t, _) = lineAt(mid) else { hi = mid; continue }
+            if t < time { lo = mid } else { hi = mid }
+        }
+        if lo == 0 { return 0 }
+        return lineAt(lo)?.1 ?? 0
     }
 
     /// Recorre el archivo desde [fromOffset] y devuelve las lecturas cuya hora cumple [accept].
