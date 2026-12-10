@@ -1352,6 +1352,14 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   (`seekMarginMs`). Comprobado en Python con tu hr_log real: arranca en el MB 113,7 de 125,9 (lee ~10 veces menos), 0 líneas anteriores con hora
   dentro de la ventana, retraso máximo de una línea del historial 3,1 h. Android no tiene este límite (servicio en primer plano).
 
+- **9→10/12 (46.ª referencia) y 2.º escalón de WHOOP (10/12, Android + iOS `Formulas.REC_WHOOP_STEP2` 4,6 desde "2026-12-01", `recoveryStep`)**:
+  WHOOP (API) 23:06–07:31, 40/267/110/88, 95,6 %, VFC 86,21, FCR 59, resp 13,62, recuperación 57. Código real (check/n10d):
+  23:11–07:29, 34/277/122/66, dormido 465 (= WHOOP), VFC 80,9, FCR 59, resp 13,5 → app 48. Con la VFC/FCR de WHOOP la fórmula daba 54 (−3).
+  Desde el 1/12, con los valores EXACTOS de WHOOP, la fórmula sale −4, −6, −4, −3, −5, −3, −3, −6, −9, −3 (10 noches seguidas, media −4,6) = misma huella
+  que el escalón del 10–22/11 → +4,6 desde el 1/12 (abierto; cuando WHOOP lo quite, poner fecha de fin como `REC_WHOOP_STEP_UNTIL`). 1→10/12 con valores
+  de WHOOP: 60/50/72/99/37/81/96/66/48/58 vs W 59/51/71/99/37/80/95/68/52/57 (MAE 4,6 → 1,2; dentro de muestra: la constante es la media). Solo la fórmula
+  general (la calibración personal no lo usa). Hoy la app pasa de 48 a ~51-53 (W 57): el resto es nuestra VFC (80,9 vs 86,2, −5,3; FCR igual).
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,

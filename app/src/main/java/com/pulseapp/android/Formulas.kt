@@ -726,7 +726,14 @@ object Formulas {
         val d = date ?: java.time.LocalDate.now().toString()
         return d >= REC_WHOOP_STEP_SINCE && d <= REC_WHOOP_STEP_UNTIL
     }
-    fun recoveryStep(date: String?): Double = if (inStepWindow(date)) REC_WHOOP_STEP else 0.0
+    /** 2.º escalón (10/12): desde el 1/12, con la VFC/FCR EXACTAS de WHOOP la fórmula sale −4, −6, −4, −3, −5, −3, −3, −6, −9, −3 (10 noches seguidas,
+     *  media −4,6), la misma huella que el del 10–22/11. Abierto hasta que WHOOP lo quite (entonces se pone la fecha de fin). Solo la fórmula general. */
+    const val REC_WHOOP_STEP2 = 4.6
+    const val REC_WHOOP_STEP2_SINCE = "2026-12-01"
+    fun recoveryStep(date: String?): Double {
+        val d = date ?: java.time.LocalDate.now().toString()
+        return if (inStepWindow(d)) REC_WHOOP_STEP else if (d >= REC_WHOOP_STEP2_SINCE) REC_WHOOP_STEP2 else 0.0
+    }
 
     /** Coeficientes de la recuperación [base, VFC, FCR, percentil]: los personales del export de WHOOP si mejoran a los generales. */
     @Volatile private var personalRecCoef: DoubleArray? = null

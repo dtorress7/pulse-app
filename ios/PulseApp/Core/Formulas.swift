@@ -554,7 +554,14 @@ enum Formulas {
         let d = date ?? TimeUtil.dayKey(TimeUtil.nowMillis())
         return d >= recWhoopStepSince && d <= recWhoopStepUntil
     }
-    static func recoveryStep(_ date: String?) -> Double { inStepWindow(date) ? recWhoopStep : 0 }
+    /// 2.º escalón (10/12, igual que Android): desde el 1/12 la fórmula sale −4,6 de media frente a WHOOP (10 noches). Solo la fórmula general.
+    static let recWhoopStep2 = 4.6
+    static let recWhoopStep2Since = "2026-12-01"
+    static func recoveryStep(_ date: String?) -> Double {
+        let d = date ?? TimeUtil.dayKey(TimeUtil.nowMillis())
+        if inStepWindow(d) { return recWhoopStep }
+        return d >= recWhoopStep2Since ? recWhoopStep2 : 0
+    }
 
     /// Coeficientes [base, VFC, FCR, percentil]: los personales del export de WHOOP si mejoran a los generales (RecoveryCalibration).
     private static let keyRecPersonal = "pulseapp_rec_personal_coef"
