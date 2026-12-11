@@ -1360,6 +1360,10 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   de WHOOP: 60/50/72/99/37/81/96/66/48/58 vs W 59/51/71/99/37/80/95/68/52/57 (MAE 4,6 → 1,2; dentro de muestra: la constante es la media). Solo la fórmula
   general (la calibración personal no lo usa). Hoy la app pasa de 48 a ~51-53 (W 57): el resto es nuestra VFC (80,9 vs 86,2, −5,3; FCR igual).
 
+- **10→11/12 (47.ª referencia, 1.ª noche NUEVA para el escalón del 1/12)**: WHOOP (API) 22:39:41–07:32:36, 41/333/91/68, 9 despertares, 94,5 %, VFC 84,19,
+  FCR 58, resp 13,13, calificación 93 (regularidad 84), recuperación 55. Código real (check/n11d): 22:39–07:31, 41/341/69/82, dormido 492 (= WHOOP), VFC 85,5,
+  FCR 59, resp 12,9 → app 59. Con la VFC/FCR de WHOOP la fórmula da 57 con el escalón (+2) y 52 sin él (−3) → el escalón aguanta; 1→11/12 sesgo ≈ 0. Profundo −22.
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
