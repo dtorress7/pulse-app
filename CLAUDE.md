@@ -1364,6 +1364,10 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   FCR 58, resp 13,13, calificación 93 (regularidad 84), recuperación 55. Código real (check/n11d): 22:39–07:31, 41/341/69/82, dormido 492 (= WHOOP), VFC 85,5,
   FCR 59, resp 12,9 → app 59. Con la VFC/FCR de WHOOP la fórmula da 57 con el escalón (+2) y 52 sin él (−3) → el escalón aguanta; 1→11/12 sesgo ≈ 0. Profundo −22.
 
+- **OBJETIVO (11/12, pedido por el usuario)**: bajar el error de la recuperación de la APP (con nuestra VFC) de ~3–3,5 a < 3. La fórmula con la VFC/FCR de
+  WHOOP ya va a ~1–2,4 → lo que falta es la VFC (±1,8 ms, noches malas ±5). Cada noche: VFC app vs WHOOP + fórmula con valores de WHOOP; ir guardando
+  qué noches fallan y con qué rasgos; ronda de VFC/fases cuando haya ~10 noches nuevas desde el 1/12 (pedir capturas del hipnograma de las noches malas).
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
