@@ -1368,6 +1368,12 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   WHOOP ya va a ~1–2,4 → lo que falta es la VFC (±1,8 ms, noches malas ±5). Cada noche: VFC app vs WHOOP + fórmula con valores de WHOOP; ir guardando
   qué noches fallan y con qué rasgos; ronda de VFC/fases cuando haya ~10 noches nuevas desde el 1/12 (pedir capturas del hipnograma de las noches malas).
 
+- **11→14/12 (48.ª–50.ª referencias; contenedor nuevo: arnés rehecho en check/kb/N.kt (kotlinc 2.0.21 de GitHub en /opt/kotlinc, compila los archivos
+  del núcleo sin Android; java -Duser.timezone=Europe/Madrid) y check/n14d/rec.py (fórmula de recuperación en Python = Kotlin: 1→11/12 idénticos))**.
+  Escalón +4,6 desde el 1/12, noches NUEVAS con la VFC/FCR de WHOOP: 12/12 44 (W 47; sin escalón 39), 13/12 63 (62; 58), 14/12 36 (34; 32) → aguanta.
+  13→14/12 editada en las dos apps (WHOOP 00:12:56–09:15:42): PulseApp editada 00:12–09:16, 30/306/120/88 (W 22/318/120/82), VFC 65,0 (W 63,5), FCR 61 (60),
+  resp 13,5 (13,6) → recuperación ≈ 37 (W 34). Sin editar empezaba 22:46. 12/12: PulseApp 22:58–08:49, VFC 79,2 (W 23:16–08:49, 74,7); 13/12 VFC 86,3 (86,7).
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
