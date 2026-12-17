@@ -625,8 +625,10 @@ enum Formulas {
     /// Calificación del sueño como WHOOP. consistency nil → se usa 66 (tu media en WHOOP).
     static func sleepScore(hoursVsNeedPct: Int, efficiencyPct: Int?, consistencyPct: Int?) -> Int {
         let h = Double(min(max(hoursVsNeedPct, 0), 100))
-        let v = 0.281 * h + 0.202 * Double(efficiencyPct ?? 93) + 0.288 * Double(consistencyPct ?? 66) + 19.6
-        return min(max(Int(v), 0), 100)
+        // 17/12 (igual que Android): curva en la regularidad (mín. 31) y redondeo; 249 noches 1,88 → 1,51 (ver Formulas.kt)
+        let r = max(Double(consistencyPct ?? 66), 31)
+        let v = 29.605 + 0.41141 * h + 0.13487 * Double(efficiencyPct ?? 93) - 0.30085 * r + 0.00489 * r * r
+        return min(max(Int(v.rounded()), 0), 100)
     }
 
     /// Regularidad 0–100 como WHOOP (18/10): cuánto se solapa la última noche con cada una de las 3 anteriores

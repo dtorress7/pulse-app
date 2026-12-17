@@ -448,7 +448,8 @@ enum HomeDataLoader {
         let hist29 = hist.filter { $0.date >= month29 }
         let vitals0 = [
             vital("resp", "Frecuencia respiratoria", "lungs.fill", day.resp, "rpm", 1,
-                  hist29.filter { BaselineProvider.sameScale($0.date) }.compactMap { $0.resp }, goodWhenHigh: false),
+                  hist29.filter { BaselineProvider.sameScale($0.date) }.compactMap { $0.resp }, goodWhenHigh: false,
+                  badMargin: respOkMargin),
             vital("rhr", "FCR", "heart.fill", day.rhr.map { Double($0) }, "lpm", 0,
                   hist29.compactMap { $0.rhr.map { Double($0) } }, goodWhenHigh: false),
             vital("hrv", "VFC", "waveform.path.ecg", day.hrv, "ms", 0,
@@ -560,8 +561,12 @@ enum HomeDataLoader {
     }
 
     /// Rango habitual (19/11, igual que Android) = percentiles 25–75 de las 30 noches contando hoy; "dentro" con los valores redondeados.
+    /// 17/12 (igual que Android `RESP_OK_MARGIN`): WHOOP pinta en verde la respiración hasta 0,4 rpm por encima del rango
+    /// (rango 13,4–13,7, valor 13,9 "cerca de 13,7"; "Verde = 14,1 rpm e inferior, Naranja = 14,2 a 14,3, Rojo = 14,4 y superior").
+    static let respOkMargin = 0.4
+
     private static func vital(_ key: String, _ label: String, _ icon: String, _ value: Double?, _ unit: String, _ decimals: Int,
-                              _ history: [Double], goodWhenHigh: Bool) -> VitalStatus {
+                              _ history: [Double], goodWhenHigh: Bool, badMargin: Double = 0) -> VitalStatus {
         guard history.count >= BaselineProvider.minDaysRequired, let v0 = value else {
             return VitalStatus(key: key, label: label, icon: icon, value: value, unit: unit, decimals: decimals,
                                lo: nil, hi: nil, goodWhenHigh: goodWhenHigh, ok: nil)
@@ -576,7 +581,10 @@ enum HomeDataLoader {
         func r(_ x: Double) -> Double { (x * k).rounded() / k }
         let v = r(v0), rl = r(lo), rh = r(hi)
         // Como WHOOP: fuera del rango hacia el lado bueno (VFC alta, FCR o respiración baja) sigue contando como bien
-        let ok = (v >= rl && v <= rh) || (goodWhenHigh && v > rh) || (!goodWhenHigh && v < rl)
+        // 17/12 (igual que Android): hacia el lado malo cuenta como bien hasta [badMargin] fuera ("cerca de")
+        let e = 1e-9
+        let ok = (v >= rl && v <= rh) || (goodWhenHigh && v > rh) || (!goodWhenHigh && v < rl) ||
+            (goodWhenHigh && v >= rl - badMargin - e) || (!goodWhenHigh && v <= rh + badMargin + e)
         return VitalStatus(key: key, label: label, icon: icon, value: v0, unit: unit, decimals: decimals,
                            lo: lo, hi: hi, goodWhenHigh: goodWhenHigh, ok: ok)
     }

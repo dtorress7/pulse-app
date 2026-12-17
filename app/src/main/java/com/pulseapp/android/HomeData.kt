@@ -367,7 +367,8 @@ class HomeDataLoader(private val ctx: Context) {
         val hist29 = hist.filter { it.date > date.minusDays(30) }
         val vitals0 = listOf(
             vital("resp", "Frecuencia respiratoria", R.drawable.ic_lungs, day.resp, "rpm", 1,
-                hist29.filter { BaselineProvider.sameScale(it.date.format(iso)) }.mapNotNull { it.resp }, goodWhenHigh = false),
+                hist29.filter { BaselineProvider.sameScale(it.date.format(iso)) }.mapNotNull { it.resp }, goodWhenHigh = false,
+                badMargin = RESP_OK_MARGIN),
             vital("rhr", "FCR", R.drawable.ic_rhr, day.rhr?.toDouble(), "lpm", 0,
                 hist29.mapNotNull { it.rhr?.toDouble() }, goodWhenHigh = false),
             vital("hrv", "VFC", R.drawable.ic_hrv, day.hrv, "ms", 0,
@@ -483,7 +484,7 @@ class HomeDataLoader(private val ctx: Context) {
      * (19/11: VFC 85 en 85–103 = "dentro", como WHOOP). Antes: media ± 0,85 sd (19/11 daba 82–103). Null con menos de 3 noches.
      */
     private fun vital(key: String, label: String, icon: Int, value: Double?, unit: String, decimals: Int,
-                      history: List<Double>, goodWhenHigh: Boolean): VitalStatus {
+                      history: List<Double>, goodWhenHigh: Boolean, badMargin: Double = 0.0): VitalStatus {
         if (history.size < BaselineProvider.MIN_DAYS_REQUIRED || value == null) {
             return VitalStatus(key, label, icon, value, unit, decimals, null, null, goodWhenHigh, null)
         }
@@ -495,9 +496,19 @@ class HomeDataLoader(private val ctx: Context) {
         fun r(x: Double) = Math.round(x * k) / k
         val v = r(value); val rl = r(lo); val rh = r(hi)
         // Como WHOOP: fuera del rango hacia el lado bueno (VFC alta, FCR o respiración baja) sigue contando como bien
-        val ok = v in rl..rh || (goodWhenHigh && v > rh) || (!goodWhenHigh && v < rl)
+        // 17/12: y hacia el lado malo hasta [badMargin] fuera ("cerca de", en verde)
+        val e = 1e-9
+        val ok = v in rl..rh || (goodWhenHigh && v > rh) || (!goodWhenHigh && v < rl) ||
+            (goodWhenHigh && v >= rl - badMargin - e) || (!goodWhenHigh && v <= rh + badMargin + e)
         return VitalStatus(key, label, icon, value, unit, decimals, lo, hi, goodWhenHigh, ok)
     }
+
+    /**
+     * 17/12: WHOOP pinta en VERDE una respiración algo por encima del rango: 17/12 rango 13,4–13,7, valor 13,9 "cerca de 13,7" ✓; su ventana
+     * de ayuda dice "Verde = 14,1 rpm e inferior, Naranja = 14,2 a 14,3, Rojo = 14,4 y superior" → verde hasta el límite + 0,4.
+     * Solo la respiración (de la VFC y la FCR no hay datos de dónde corta).
+     */
+    companion object { const val RESP_OK_MARGIN = 0.4 }
 
     /** 30/10: pasos de la propia pulsera (historial) donde los hay; el acelerómetro de PulseApp solo donde la pulsera no llega. */
     private fun stepsPerDay(motionFile: File, dir: File?): Map<LocalDate, Int> =

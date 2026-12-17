@@ -73,7 +73,8 @@ Peso/altura/edad/sexo → calorías (Mifflin + Keytel). Sexo → TRIMP. Recupera
   Ajustada con 199 noches (export + API): validación cruzada 4,8 (la sigmoide de antes 5,9; últimas 39 noches 4,3 vs 6,6).
   La EWMA de la línea base PARTE de 88 ms / 58,5 lpm (línea base de WHOOP el 14/10) y cada noche propia la mueve
   (antes empezaba en la 1.ª noche propia → base baja y recuperación +10–15). PulseApp 15→23/10: MAE 12,7 → 3,8. El sueño NO entra.
-- Calificación sueño = 0,281·horas vs necesidad (máx 100) + 0,202·eficiencia + 0,288·regularidad + 19,6 (MAE 1,9).
+- Calificación sueño (17/12) = 29,605 + 0,41141·horas vs necesidad (máx 100) + 0,13487·eficiencia − 0,30085·R + 0,00489·R² (R = regularidad, mín. 31),
+  REDONDEADO. 249 noches (export + API): MAE 1,88 → 1,51; export → API 1,92 → 1,27. Antes 0,281·h + 0,202·e + 0,288·r + 19,6 truncado.
   Es lo que muestra el anillo de Sueño del inicio. Regularidad = 100 − sd(hora de dormirse, 7 noches)/120·100.
 - FC reposo = mediana de la ventana de sueño (cuadra con WHOOP: 58 vs 57, 59 vs 59).
 - VFC (23/10, `NightMetrics`) = 0,07664 · m^1,6237, m = media del RMSSD de tramos de 2 min (≥60 RR, saltos >20 % fuera) de la ventana
@@ -1515,3 +1516,15 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
 - Recursos: `/tmp/claude-0/rescheck/run.sh` (aapt2 de PyPI `aapt2==0.2.1` + stubs de Material3 → R.java real).
 - Kotlin: `/tmp/claude-0/rescheck/kt.sh` (kotlinc + android.jar + stubs de /home/claude/check/stubs + coroutines).
 - Dibujo de vistas a PNG: `/tmp/claude-0/shim` (clases android.graphics/View falsas sobre Java2D) + `h/Render.kt`.
+
+- **Sueño % y Monitor de salud (17/12, capturas 14–17/12 + hr_log__36 + motion_minutes_24)**: WHOOP 89/92/94/91 (horas/regularidad/eficiencia
+  100/75/96, 100/84/92, 100/83/95, 98/81/95), PulseApp 85/90/89/87 (100/67/94, 100/83/94, 100/80/91, 96/75/94). La API da
+  `sleep_performance_percentage` = calificación. (1) **Fórmula** (con los 3 datos de WHOOP daba 88/90/90/89): nueva con curva en la
+  regularidad y redondeo (ver Fórmulas) → 88/92/93/90. (2) **Regularidad**: con las horas de WHOOP la fórmula da 74/85/83/77 (WHOOP 75/84/83/81)
+  y con las horas del código actual 74/83/82/78 → los 67/75 de la app son de la versión instalada (5/12) o de noches guardadas antes de editar;
+  no hace falta cambio. Noches 28–29/11 y 5–6/12 (editadas o con siesta) fallan 15–21 puntos con las horas de WHOOP: WHOOP no recalcula su regularidad
+  al editar. (3) **Eficiencia** ±2–4 (16/12 91 vs 95: despierto 48 vs ~26): fases, sin regla general.
+  Noches (código real check/n17d): 15/12 22:57–09:37 (W 22:56–09:20), 16/12 22:51–08:15 (22:50–08:12), 17/12 23:04–07:39 (23:04–07:31), VFC 89,1/89,8/94,8
+  (W 91,1/89,9/97,2). **Monitor de salud**: respiración 13,9 con rango 13,4–13,7 → WHOOP "cerca de 13,7" en verde; su ayuda: "Verde = 14,1 e inferior,
+  Naranja 14,2–14,3, Rojo ≥ 14,4" → ahora (Android `HomeDataLoader.RESP_OK_MARGIN` + iOS `respOkMargin` 0,4) la respiración cuenta como bien hasta el
+  límite + 0,4 y la etiqueta dice "cerca de X" (PulseApp 13,8 con rango hasta 13,5 → 5/5 como WHOOP). VFC y FCR sin margen (no hay datos de dónde corta).

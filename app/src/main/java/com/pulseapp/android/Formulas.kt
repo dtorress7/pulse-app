@@ -794,10 +794,20 @@ object Formulas {
 
     // ---------- Sueño ----------
 
-    /** Calificación del sueño como WHOOP. [consistency] null → se usa 66 (tu media en WHOOP). */
-    fun sleepScore(hoursVsNeedPct: Int, efficiencyPct: Int?, consistencyPct: Int?): Int =
-        (0.281 * hoursVsNeedPct.coerceIn(0, 100) + 0.202 * (efficiencyPct ?: 93) +
-            0.288 * (consistencyPct ?: 66) + 19.6).toInt().coerceIn(0, 100)
+    /**
+     * Calificación del sueño como WHOOP (17/12) = 29,605 + 0,41141·horas vs necesidad (máx 100) + 0,13487·eficiencia
+     * − 0,30085·R + 0,00489·R², R = regularidad (mín. 31, donde la curva toca fondo), REDONDEADO (antes se truncaba).
+     * WHOOP castiga más la regularidad baja y premia más la alta que una recta. 249 noches (export abr–oct + API 27/10→17/12):
+     * error medio 1,88 → 1,51 (±2: 74 → 83 %), dejando una fuera 1,57; ajustando solo con el export y probando la API (oct–dic)
+     * 1,92 → 1,27; export + octubre–noviembre → diciembre 2,18 → 1,35. Con los datos de WHOOP 14–17/12: 88/90/90/89 → 88/92/93/90
+     * (WHOOP 89/92/94/91). Antes: 0,281·horas + 0,202·eficiencia + 0,288·regularidad + 19,6 truncado.
+     * [consistency] null → se usa 66 (tu media en WHOOP).
+     */
+    fun sleepScore(hoursVsNeedPct: Int, efficiencyPct: Int?, consistencyPct: Int?): Int {
+        val r = maxOf((consistencyPct ?: 66).toDouble(), 31.0)
+        val v = 29.605 + 0.41141 * hoursVsNeedPct.coerceIn(0, 100) + 0.13487 * (efficiencyPct ?: 93) - 0.30085 * r + 0.00489 * r * r
+        return Math.round(v).toInt().coerceIn(0, 100)
+    }
 
     /**
      * Regularidad 0–100 como WHOOP (18/10): cuánto se solapa la última noche con cada una de las 3 anteriores

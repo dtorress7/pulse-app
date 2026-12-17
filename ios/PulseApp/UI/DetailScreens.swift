@@ -135,6 +135,8 @@ struct HealthMonitorView: View {
         guard let lo = v.lo, let hi = v.hi, v.ok != nil else { return ("calibrando", nil) }
         let loS = fmt(lo, v.decimals), hiS = fmt(hi, v.decimals)
         if v.key == "temp" { return ("cerca de \(lo > 0 ? "+" : "")\(loS) a \(hi > 0 ? "+" : "")\(hiS)", v.ok) }
+        if v.ok == true && value > hi && !v.goodWhenHigh { return ("cerca de \(hiS)", true) }
+        if v.ok == true && value < lo && v.goodWhenHigh { return ("cerca de \(loS)", true) }
         if value > hi { return (v.key == "hrv" ? "elevado > \(hiS)" : "alta > \(hiS)", v.ok) }
         if value < lo { return (v.key == "hrv" ? "bajo < \(loS)" : "baja < \(loS)", v.ok) }
         return ("dentro de \(loS) - \(hiS)", true)

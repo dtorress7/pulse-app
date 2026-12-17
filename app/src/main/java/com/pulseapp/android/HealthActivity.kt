@@ -209,6 +209,8 @@ class HealthActivity : AppCompatActivity() {
         val loS = fmt(lo, v.decimals); val hiS = fmt(hi, v.decimals)
         if (v.key == "temp") return "cerca de ${if (lo > 0) "+" else ""}$loS a ${if (hi > 0) "+" else ""}$hiS" to v.ok
         return when {
+            v.ok == true && value > hi && !v.goodWhenHigh -> "cerca de $hiS" to true
+            v.ok == true && value < lo && v.goodWhenHigh -> "cerca de $loS" to true
             value > hi -> (if (v.key == "hrv") "elevado > $hiS" else "alta > $hiS") to v.ok
             value < lo -> (if (v.key == "hrv") "bajo < $loS" else "baja < $loS") to v.ok
             else -> "dentro de $loS - $hiS" to true
