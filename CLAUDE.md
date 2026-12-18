@@ -1545,3 +1545,7 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
     verde ≤ 14,1, naranja 14,2–14,3, rojo ≥ 14,4. Media ± k·sd de 30 noches da k distinto por métrica (1,5–3,2) → no es una regla común. Aplicado
     (Android `HomeDataLoader.HRV_OK_REL/RHR_OK_MARGIN/TEMP_OK_MARGIN`, iOS igual): VFC verde hasta el límite −18 %, FCR +6, temperatura ±0,8 (antes 0,5),
     respiración +0,4. Hoy: PulseApp 3/4 (respiración alta) = WHOOP 4/5 (respiración elevada). PROVISIONAL (un día, una persona).
+  - **IA de WHOOP (18/12)**: medias 18/11→17/12 VFC 90,5 / FCR 57,7 / resp 13,5 = las nuestras con la API (media simple de las 30 noches ANTERIORES:
+    90,51 / 57,73 / 13,53, check/n18d/thr.py) → confirmado. Respiración y temperatura "pueden influir" según tu patrón y junto a otras alteraciones, sin
+    umbral ni peso publicados; el umbral del Monitor de salud NO es el de la recuperación. Sin noches anteriores con respiración y temperatura altas a la vez
+    → no se puede comprobar; si se repite, probar un castigo solo cuando coincidan (resp z > 3 y temp > +0,8).
