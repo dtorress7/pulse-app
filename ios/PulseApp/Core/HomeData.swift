@@ -451,9 +451,9 @@ enum HomeDataLoader {
                   hist29.filter { BaselineProvider.sameScale($0.date) }.compactMap { $0.resp }, goodWhenHigh: false,
                   badMargin: respOkMargin),
             vital("rhr", "FCR", "heart.fill", day.rhr.map { Double($0) }, "lpm", 0,
-                  hist29.compactMap { $0.rhr.map { Double($0) } }, goodWhenHigh: false),
+                  hist29.compactMap { $0.rhr.map { Double($0) } }, goodWhenHigh: false, badMargin: rhrOkMargin),
             vital("hrv", "VFC", "waveform.path.ecg", day.hrv, "ms", 0,
-                  hist29.filter { BaselineProvider.sameScale($0.date) }.compactMap { $0.hrv }, goodWhenHigh: true)
+                  hist29.filter { BaselineProvider.sameScale($0.date) }.compactMap { $0.hrv }, goodWhenHigh: true, badRel: hrvOkRel)
         ]
         // 9/11: temperatura de la piel (diferencia con la media de las noches anteriores, como WHOOP). Cuenta como "dentro" salvo que se
         // salga más de 0,5 °C del rango (WHOOP el 9/11 daba ✓ con +0,9 y rango −0,4…+0,5; provisional).
@@ -465,7 +465,7 @@ enum HomeDataLoader {
         let skinDev = SkinTemp.deviation(skinAll, date: date, today: skinNight)
         let tempVital = VitalStatus(key: "temp", label: "Temp. cutánea (dif. valor inicial)", icon: "thermometer", value: skinDev?.diff,
                                     unit: "°C", decimals: 1, lo: skinDev?.lo, hi: skinDev?.hi, goodWhenHigh: false,
-                                    ok: skinDev.map { $0.diff >= $0.lo - 0.5 && $0.diff <= $0.hi + 0.5 })
+                                    ok: skinDev.map { $0.diff >= $0.lo - tempOkMargin && $0.diff <= $0.hi + tempOkMargin })
         let vitals = vitals0 + [tempVital]
         let withRange = vitals.filter { $0.ok != nil }
         let healthOk = withRange.filter { $0.ok == true }.count
@@ -564,9 +564,13 @@ enum HomeDataLoader {
     /// 17/12 (igual que Android `RESP_OK_MARGIN`): WHOOP pinta en verde la respiración hasta 0,4 rpm por encima del rango
     /// (rango 13,4–13,7, valor 13,9 "cerca de 13,7"; "Verde = 14,1 rpm e inferior, Naranja = 14,2 a 14,3, Rojo = 14,4 y superior").
     static let respOkMargin = 0.4
+    /// 18/12 (igual que Android): verde de WHOOP VFC ≥ límite −18 % (79 → 65), FCR ≤ límite + 6 (59 → 65), temperatura ± 0,8 (34,1 → 34,9). PROVISIONAL.
+    static let rhrOkMargin = 6.0
+    static let hrvOkRel = 0.18
+    static let tempOkMargin = 0.8
 
     private static func vital(_ key: String, _ label: String, _ icon: String, _ value: Double?, _ unit: String, _ decimals: Int,
-                              _ history: [Double], goodWhenHigh: Bool, badMargin: Double = 0) -> VitalStatus {
+                              _ history: [Double], goodWhenHigh: Bool, badMargin: Double = 0, badRel: Double = 0) -> VitalStatus {
         guard history.count >= BaselineProvider.minDaysRequired, let v0 = value else {
             return VitalStatus(key: key, label: label, icon: icon, value: value, unit: unit, decimals: decimals,
                                lo: nil, hi: nil, goodWhenHigh: goodWhenHigh, ok: nil)
@@ -583,6 +587,7 @@ enum HomeDataLoader {
         // Como WHOOP: fuera del rango hacia el lado bueno (VFC alta, FCR o respiración baja) sigue contando como bien
         // 17/12 (igual que Android): hacia el lado malo cuenta como bien hasta [badMargin] fuera ("cerca de")
         let e = 1e-9
+        let badMargin = badMargin + badRel * (goodWhenHigh ? rl : rh)
         let ok = (v >= rl && v <= rh) || (goodWhenHigh && v > rh) || (!goodWhenHigh && v < rl) ||
             (goodWhenHigh && v >= rl - badMargin - e) || (!goodWhenHigh && v <= rh + badMargin + e)
         return VitalStatus(key: key, label: label, icon: icon, value: v0, unit: unit, decimals: decimals,

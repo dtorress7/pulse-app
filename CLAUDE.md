@@ -1528,3 +1528,20 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
   (W 91,1/89,9/97,2). **Monitor de salud**: respiración 13,9 con rango 13,4–13,7 → WHOOP "cerca de 13,7" en verde; su ayuda: "Verde = 14,1 e inferior,
   Naranja 14,2–14,3, Rojo ≥ 14,4" → ahora (Android `HomeDataLoader.RESP_OK_MARGIN` + iOS `respOkMargin` 0,4) la respiración cuenta como bien hasta el
   límite + 0,4 y la etiqueta dice "cerca de X" (PulseApp 13,8 con rango hasta 13,5 → 5/5 como WHOOP). VFC y FCR sin margen (no hay datos de dónde corta).
+- **17→18/12 (51.ª referencia)**: WHOOP (API) 21:57:38Z–06:53:12Z (22:57–07:53), VFC 69,49, FCR 63, resp 14,30 (la más alta de 30 noches, z 3,8), temp 34,81
+  (+1,1), calificación 87 (98/90/98, estrés del sueño alto 8 %), recuperación 30. Código real (check/n18d): 22:58–07:53, 28/331/90/86, VFC 71,6, FCR 62,
+  resp 14,1 → app 44 (captura), calificación 93 (96/88/94, estrés alto 2 %). 17/12 con los datos de hoy: fin 07:20 (antes 07:39; W 07:31).
+  - **Recuperación −11 de WHOOP**: con su VFC/FCR la fórmula da 41 (W 30). No es la respiración: export + API, 10 noches con la respiración por encima del
+    verde de WHOOP (14,0–14,7, z 2,1–3,2) → error medio +0,8 (sin castigo); temperatura +0,8…+1,7 °C → sin patrón (check/n18d resp.py, flag.py, temp.py).
+    Única noche con respiración z 3,8 + temp +1,2 + FCR +5 (¿empezando a ponerse malo?). Sin cambio. Ojo: nuestro castigo de −12 por z > 2 de respiración
+    NO lo hace WHOOP en esas 10 noches (revisar si salta a menudo en la app).
+  - **Calificación del sueño: WHOOP castiga el estrés del sueño alto**: con sus 3 valores la fórmula da 95,7 (W 87). Residuos frente a su estrés alto del
+    sueño: 17/12 0 % +0,8 · 16/12 0 % +1,7 · 14/12 0 % +0,4 · 15/12 2 % −0,3 · 12/11 4,1 % −2,3 · 4/11 9,3 % −4,0 · 18/12 8 % −8,7 · 26/11 10 % −8,6 →
+    ≈ −1,1 por punto por encima del 2 % (provisional, 8 noches). NO aplicado: nuestro estrés alto del sueño hoy da 2 % (W 8 %): la regla `SLEEP_HIGH_HR`
+    (pulso ≥ FCR ref + 19) cuenta 14 min; con +17 saldrían ~6–7 %. Para la ronda: reajustar `SLEEP_HIGH_HR` con 14–18/12 y luego meter el castigo en
+    `sleepScore` (HomeData hoy y días pasados, Android + iOS).
+  - **Monitor de salud: límites de verde de WHOOP (ventanas de ayuda 18/12)**: VFC rango 79–98 → verde ≥ 65, naranja 52–64, rojo ≤ 51; FCR 56–59 →
+    verde ≤ 65, naranja 66–68, rojo ≥ 69; temperatura 33,1–34,1 °C → verde ≤ 34,9, naranja 35,0–35,5, rojo ≥ 35,6; respiración (17/12) 13,4–13,7 →
+    verde ≤ 14,1, naranja 14,2–14,3, rojo ≥ 14,4. Media ± k·sd de 30 noches da k distinto por métrica (1,5–3,2) → no es una regla común. Aplicado
+    (Android `HomeDataLoader.HRV_OK_REL/RHR_OK_MARGIN/TEMP_OK_MARGIN`, iOS igual): VFC verde hasta el límite −18 %, FCR +6, temperatura ±0,8 (antes 0,5),
+    respiración +0,4. Hoy: PulseApp 3/4 (respiración alta) = WHOOP 4/5 (respiración elevada). PROVISIONAL (un día, una persona).

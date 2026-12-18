@@ -370,9 +370,9 @@ class HomeDataLoader(private val ctx: Context) {
                 hist29.filter { BaselineProvider.sameScale(it.date.format(iso)) }.mapNotNull { it.resp }, goodWhenHigh = false,
                 badMargin = RESP_OK_MARGIN),
             vital("rhr", "FCR", R.drawable.ic_rhr, day.rhr?.toDouble(), "lpm", 0,
-                hist29.mapNotNull { it.rhr?.toDouble() }, goodWhenHigh = false),
+                hist29.mapNotNull { it.rhr?.toDouble() }, goodWhenHigh = false, badMargin = RHR_OK_MARGIN),
             vital("hrv", "VFC", R.drawable.ic_hrv, day.hrv, "ms", 0,
-                hist29.filter { BaselineProvider.sameScale(it.date.format(iso)) }.mapNotNull { it.hrv }, goodWhenHigh = true)
+                hist29.filter { BaselineProvider.sameScale(it.date.format(iso)) }.mapNotNull { it.hrv }, goodWhenHigh = true, badRel = HRV_OK_REL)
         )
         // 9/11: temperatura de la piel (diferencia con la media de las noches anteriores, como WHOOP). Cuenta como "dentro" salvo que
         // se salga más de 0,5 °C del rango: WHOOP el 9/11 daba ✓ con +0,9 y rango −0,4…+0,5 (provisional).
@@ -383,7 +383,7 @@ class HomeDataLoader(private val ctx: Context) {
         } else skinAll[dateKey]
         val skinDev = SkinTemp.deviation(skinAll, dateKey, skinNight)
         val tempVital = VitalStatus("temp", "Temp. cutánea (dif. valor inicial)", R.drawable.ic_thermo, skinDev?.diff, "°C", 1,
-            skinDev?.lo, skinDev?.hi, false, skinDev?.let { it.diff >= it.lo - 0.5 && it.diff <= it.hi + 0.5 })
+            skinDev?.lo, skinDev?.hi, false, skinDev?.let { it.diff >= it.lo - TEMP_OK_MARGIN && it.diff <= it.hi + TEMP_OK_MARGIN })
         val vitals = vitals0 + tempVital
         val withRange = vitals.filter { it.ok != null }
         val healthOk = withRange.count { it.ok == true }
@@ -484,7 +484,7 @@ class HomeDataLoader(private val ctx: Context) {
      * (19/11: VFC 85 en 85–103 = "dentro", como WHOOP). Antes: media ± 0,85 sd (19/11 daba 82–103). Null con menos de 3 noches.
      */
     private fun vital(key: String, label: String, icon: Int, value: Double?, unit: String, decimals: Int,
-                      history: List<Double>, goodWhenHigh: Boolean, badMargin: Double = 0.0): VitalStatus {
+                      history: List<Double>, goodWhenHigh: Boolean, badMargin: Double = 0.0, badRel: Double = 0.0): VitalStatus {
         if (history.size < BaselineProvider.MIN_DAYS_REQUIRED || value == null) {
             return VitalStatus(key, label, icon, value, unit, decimals, null, null, goodWhenHigh, null)
         }
@@ -498,6 +498,7 @@ class HomeDataLoader(private val ctx: Context) {
         // Como WHOOP: fuera del rango hacia el lado bueno (VFC alta, FCR o respiración baja) sigue contando como bien
         // 17/12: y hacia el lado malo hasta [badMargin] fuera ("cerca de", en verde)
         val e = 1e-9
+        val badMargin = badMargin + badRel * (if (goodWhenHigh) rl else rh)
         val ok = v in rl..rh || (goodWhenHigh && v > rh) || (!goodWhenHigh && v < rl) ||
             (goodWhenHigh && v >= rl - badMargin - e) || (!goodWhenHigh && v <= rh + badMargin + e)
         return VitalStatus(key, label, icon, value, unit, decimals, lo, hi, goodWhenHigh, ok)
@@ -508,7 +509,18 @@ class HomeDataLoader(private val ctx: Context) {
      * de ayuda dice "Verde = 14,1 rpm e inferior, Naranja = 14,2 a 14,3, Rojo = 14,4 y superior" → verde hasta el límite + 0,4.
      * Solo la respiración (de la VFC y la FCR no hay datos de dónde corta).
      */
-    companion object { const val RESP_OK_MARGIN = 0.4 }
+    /**
+     * 18/12: límites de "verde" de WHOOP en sus ventanas de ayuda (18/12): VFC rango 79–98 → verde ≥ 65 (−18 % del límite), naranja 52–64,
+     * rojo ≤ 51; FCR rango 56–59 → verde ≤ 65 (+6), naranja 66–68, rojo ≥ 69; temperatura rango 33,1–34,1 °C → verde ≤ 34,9 (+0,8), naranja
+     * 35,0–35,5, rojo ≥ 35,6; respiración 17/12 rango 13,4–13,7 → verde ≤ 14,1 (+0,4). No siguen una misma regla de desviaciones (probado:
+     * media ± k·sd da k 1,5–3,2 según la métrica) → márgenes por métrica, PROVISIONAL (una persona, un día).
+     */
+    companion object {
+        const val RESP_OK_MARGIN = 0.4
+        const val RHR_OK_MARGIN = 6.0
+        const val HRV_OK_REL = 0.18
+        const val TEMP_OK_MARGIN = 0.8
+    }
 
     /** 30/10: pasos de la propia pulsera (historial) donde los hay; el acelerómetro de PulseApp solo donde la pulsera no llega. */
     private fun stepsPerDay(motionFile: File, dir: File?): Map<LocalDate, Int> =
