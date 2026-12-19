@@ -1549,3 +1549,10 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
     90,51 / 57,73 / 13,53, check/n18d/thr.py) → confirmado. Respiración y temperatura "pueden influir" según tu patrón y junto a otras alteraciones, sin
     umbral ni peso publicados; el umbral del Monitor de salud NO es el de la recuperación. Sin noches anteriores con respiración y temperatura altas a la vez
     → no se puede comprobar; si se repite, probar un castigo solo cuando coincidan (resp z > 3 y temp > +0,8).
+- **18→19/12 (52.ª referencia, película tumbado desde las 22:10, editada en las dos apps a 00:30–08:56)**: WHOOP (API, editada) 23:30:27Z–07:55:36Z,
+  dormido 7:34, 50/263/103/90, 92,0 %, VFC 130,11, FCR 52, resp 13,54, calificación 85 (96/71/92/0), recuperación 98 (sin editar: 22:12–08:55, VFC 119, FCR 54,
+  resp 14,1, sueño 87 (100/78/88/0), recuperación 94). PulseApp editada (código real check/n19d) 00:30–08:57, 48/303/89/67, dormido 459, VFC 133,8, FCR 52,
+  resp 13,8 → app 99 (captura), calificación 83 (94/70/90/1); sin editar 22:10–08:55, VFC 116,9, FCR 54, resp 14,1 → 99, calificación 89 (100/78/88/2).
+  Con su VFC/FCR la fórmula da 99 (W 98; tope arriba). La calificación nueva con los 3 valores de WHOOP da 85 exacto (editada); la diferencia de la app
+  (83) es horas 94 vs 96 y eficiencia 90 vs 92. Sin editar, monitor de salud: resp 14,1 "alta > 13,6" en PulseApp y verde en WHOOP (su rango acaba en 13,7,
+  el nuestro en 13,6: nuestra respiración sale ~0,2 baja) → borde, no se toca. Sin cambio de código.
