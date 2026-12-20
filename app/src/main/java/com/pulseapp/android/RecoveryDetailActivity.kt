@@ -112,7 +112,7 @@ class RecoveryDetailActivity : AppCompatActivity() {
                     addView(W.divider(ctx))
                 }
                 addView(W.body(ctx, "Como en WHOOP, la recuperación sale de tu VFC y tu FC en reposo de esta noche comparadas con tu propia " +
-                    "media de las últimas semanas (más VFC y menos pulso que de costumbre = más recuperación). Si la respiración se dispara, baja. " +
+                    "media de las últimas semanas (más VFC y menos pulso que de costumbre = más recuperación). Si la respiración y la temperatura de la piel suben a la vez, baja. " +
                     "La calificación del sueño se muestra como en WHOOP pero no cambia la nota: en tus 199 noches de WHOOP no mejoraba el cálculo.", 14f)
                     .apply { setPadding(0, dp(12f), 0, dp(6f)) })
             })

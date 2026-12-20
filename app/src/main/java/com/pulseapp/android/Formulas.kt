@@ -773,8 +773,19 @@ object Formulas {
     const val SHORT_SLEEP_MIN = 360
     const val SHORT_SLEEP_K = 6.0
 
+    /**
+     * Respiración y temperatura altas A LA VEZ (20/12): con la VFC/FCR EXACTAS de WHOOP la fórmula salía 41 (W 30) el 18/12 y 47 (W 29) el 20/12,
+     * las dos únicas noches de 202 (export + API) con la respiración ≥ +0,7 rpm Y la temperatura de la piel ≥ +0,8 °C sobre sus medias de 30 noches.
+     * Con solo la respiración alta (11 noches, +0,63…+1,0) o solo la temperatura (+0,8…+1,7, 10 noches) WHOOP NO baja la recuperación (error
+     * medio ≈ 0). El castigo de antes (−12 por cada z > 2 de respiración, sin temperatura) empeoraba: 3,711 → 3,723; con este 3,711 → 3,604.
+     * PROVISIONAL: 2 noches (14 = media de 11 y 18). Las más cerca de saltar: 28/9 (+0,94 / +0,71 °C, error +4) y 4/6 (+0,65 / +0,74, +1).
+     */
+    const val ILL_RESP_DELTA = 0.7
+    const val ILL_TEMP_DELTA = 0.8
+    const val ILL_PENALTY = 14.0
+
     fun recovery(hrv: Double?, restingHr: Int?, respiratoryRate: Double?, b: PersonalBaseline?, date: String? = null,
-                 sleepScore: Int? = null, asleepMinutes: Int? = null): RecoveryResult {
+                 sleepScore: Int? = null, asleepMinutes: Int? = null, skinTempDiff: Double? = null): RecoveryResult {
         val lnRef = b?.lnHrvMean ?: ln(FALLBACK_HRV)
         val delta = hrv?.takeIf { it > 0 }?.let { ln(it) - lnRef }
         val rhrDelta = if (restingHr != null) restingHr - (b?.avgRestingHr ?: FALLBACK_RHR) else null
@@ -784,9 +795,9 @@ object Formulas {
             c[4] * (sleepScore?.toDouble() ?: c[6]) + if (inStepWindow(date)) c[5] else 0.0
         } else recoveryStep(date) - SHORT_SLEEP_K * maxOf(0, SHORT_SLEEP_MIN - (asleepMinutes ?: SHORT_SLEEP_MIN)) / 60.0
         var penalty = false
-        if (respiratoryRate != null && respiratoryRate in 8.0..25.0 && b?.respMean != null && b.respSd != null) {
-            val z = (respiratoryRate - b.respMean) / b.respSd
-            if (z > 2.0) { score -= 12.0 * (z - 2.0); penalty = true }
+        if (respiratoryRate != null && respiratoryRate in 8.0..25.0 && b?.respMean != null && skinTempDiff != null &&
+            respiratoryRate - b.respMean >= ILL_RESP_DELTA && skinTempDiff >= ILL_TEMP_DELTA) {
+            score -= ILL_PENALTY; penalty = true
         }
         val total = Math.round(score).toInt().coerceIn(1, 99)
         return RecoveryResult(total, delta?.let { (exp(it) - 1) * 100 }, rhrDelta, penalty, b != null)

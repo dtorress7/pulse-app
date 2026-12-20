@@ -33,9 +33,10 @@ class RecoveryCalculator {
         baseline: PersonalBaseline?,
         respiratoryRate: Double? = null,
         sleepScore: Int? = null,
-        asleepMinutes: Int? = null
+        asleepMinutes: Int? = null,
+        skinTempDiff: Double? = null
     ): RecoveryBreakdown {
-        val r = Formulas.recovery(nightlyHrv, restingHr, respiratoryRate, baseline, null, sleepScore, asleepMinutes)
+        val r = Formulas.recovery(nightlyHrv, restingHr, respiratoryRate, baseline, null, sleepScore, asleepMinutes, skinTempDiff)
         return RecoveryBreakdown(r.total, r.hrvDeltaPct, r.rhrDelta, r.respPenalty, r.usedPersonalBaseline)
     }
 }

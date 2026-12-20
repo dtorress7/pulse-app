@@ -594,8 +594,13 @@ enum Formulas {
     /// la recuperación a WHOOP más de lo que explican la VFC y la FCR: < 5 h Nico −22, Pablo −10, tú −5). `asleepMinutes` nil = sin corrección.
     static let shortSleepMin = 360
     static let shortSleepK = 6.0
+    /// 20/12 (igual que Android): respiración ≥ +0,7 rpm Y temperatura de la piel ≥ +0,8 °C sobre sus medias de 30 noches → −14 (PROVISIONAL, 2 noches:
+    /// 18/12 y 20/12; con solo una de las dos WHOOP no baja la recuperación). Sustituye al castigo de −12 por cada z > 2 de respiración.
+    static let illRespDelta = 0.7
+    static let illTempDelta = 0.8
+    static let illPenalty = 14.0
     static func recovery(hrv: Double?, restingHr: Int?, respiratoryRate: Double?, baseline b: PersonalBaseline?, date: String? = nil,
-                         sleepScore: Int? = nil, asleepMinutes: Int? = nil) -> RecoveryResult {
+                         sleepScore: Int? = nil, asleepMinutes: Int? = nil, skinTempDiff: Double? = nil) -> RecoveryResult {
         let lnRef = b?.lnHrvMean ?? log(fallbackHrv)
         var delta: Double? = nil
         if let h = hrv, h > 0 { delta = log(h) - lnRef }
@@ -610,9 +615,9 @@ enum Formulas {
             score += recoveryStep(date) - shortSleepK * Double(max(0, shortSleepMin - (asleepMinutes ?? shortSleepMin))) / 60.0
         }
         var penalty = false
-        if let rr = respiratoryRate, rr >= 8.0, rr <= 25.0, let bb = b, let m = bb.respMean, let sd = bb.respSd {
-            let z = (rr - m) / sd
-            if z > 2.0 { score -= 12.0 * (z - 2.0); penalty = true }
+        if let rr = respiratoryRate, rr >= 8.0, rr <= 25.0, let bb = b, let m = bb.respMean, let dt = skinTempDiff,
+           rr - m >= illRespDelta, dt >= illTempDelta {
+            score -= illPenalty; penalty = true
         }
         let raw = Int(score.rounded())
         let total = min(max(raw, 1), 99)

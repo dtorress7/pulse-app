@@ -175,6 +175,13 @@ class HomeDataLoader(private val ctx: Context) {
         // Días guardados (la fila D = noche que termina D + esfuerzo de D), de más antiguo a más reciente
         val stored = db.dailyMetricsDao().getLastDays(80).sortedBy { it.date }
         val byDate = stored.associateBy { it.date }
+        // 20/12: temperatura de la piel de cada noche (diferencia con sus 30 anteriores) para el castigo de respiración + temperatura altas
+        val skinAllCache = SkinTemp.loadAll(dir)
+        fun skinDiffOf(from: Long?, to: Long?): Double? {
+            val key = date.format(iso)
+            val v = if (from != null && to != null) SkinTemp.todayValue(dir, key, from, to) else skinAllCache[key]
+            return SkinTemp.deviation(skinAllCache, key, v)?.diff
+        }
         // 22/11: inicio y fin de cada día = de que te duermes a que te vuelves a dormir (sin noche guardada, las 00:00)
         fun cycleStartOf(d: LocalDate): Long =
             if (d == cycleToday && summary?.cycleStartMillis != null) summary.cycleStartMillis
@@ -242,7 +249,8 @@ class HomeDataLoader(private val ctx: Context) {
             }
             // 21/11: la calibración personal usa también la calificación del sueño de esa noche
             val recovery = row.whoopRecovery ?: if (row.avgHrv != null || row.restingHr != null)
-                Formulas.recovery(row.avgHrv, row.restingHr, row.respiratoryRate, baseline, d.toString(), score, row.sleepMinutes).total else null
+                Formulas.recovery(row.avgHrv, row.restingHr, row.respiratoryRate, baseline, d.toString(), score, row.sleepMinutes,
+                    skinAllCache.let { SkinTemp.deviation(it, d.toString(), it[d.toString()])?.diff }).total else null
             val debtAfter = SleepPlanner.nextDebt(debtBefore, base, prevStrain, row.sleepMinutes, row.date)
             val needTonight = base + Formulas.sleepNeedFromStrain(row.strain ?: 0.0) + debtAfter
             return DayRecord(
@@ -294,7 +302,8 @@ class HomeDataLoader(private val ctx: Context) {
                 Formulas.sleepScore((it * 100 / lastNightNeed.coerceAtLeast(1)).coerceAtMost(100), summary.sleepEfficiencyPct, consistency)
             }
             val recovery = if (summary.avgHrv != null || summary.restingHr != null)
-                RecoveryCalculator().breakdown(summary.avgHrv, summary.restingHr, baseline, summary.respiratoryRate, score, summary.sleepMinutes).total else null
+                RecoveryCalculator().breakdown(summary.avgHrv, summary.restingHr, baseline, summary.respiratoryRate, score, summary.sleepMinutes,
+                    skinDiffOf(summary.stages?.startMillis ?: summary.sleepStartMillis, summary.stages?.endMillis ?: summary.sleepEndMillis)).total else null
             // VO2 máx estable: se recalcula solo los martes (o si nunca se ha calculado), como antes
             val isTuesday = Calendar.getInstance().get(Calendar.DAY_OF_WEEK) == Calendar.TUESDAY
             val vo2 = if (profile != null && (isTuesday || profile.vo2Max == null || (profile.vo2MaxUpdatedDate ?: "") < Formulas.VO2_SINCE) && summary.vo2Max != null) {

@@ -232,6 +232,13 @@ enum HomeDataLoader {
         let wake = SleepPlanner.wakeMinute()
 
         func rowsBefore(_ d: String) -> [DailyMetrics] { return stored.filter { $0.date < d } }
+        // 20/12: temperatura de la piel de cada noche (diferencia con sus 30 anteriores) para el castigo de respiración + temperatura altas
+        let skinAllCache = SkinTemp.loadAll()
+        func skinDiffOf(_ key: String, _ from: Int64?, _ to: Int64?) -> Double? {
+            var v = skinAllCache[key]
+            if let f = from, let t = to { v = SkinTemp.todayValue(key, fromMs: f, toMs: t) }
+            return SkinTemp.deviation(skinAllCache, date: key, today: v)?.diff
+        }
         // Ritmo fuera de entrenos de WHOOP (de tus días importados), guardado para cuando ya no estén en la ventana de días
         var restKcal = Formulas.whoopRestKcalPerDay(days: stored, sessions: allSessions)
         if let r = restKcal { Formulas.setRestKcalPerDay(r) } else { restKcal = Formulas.restKcalPerDay() }
@@ -283,7 +290,8 @@ enum HomeDataLoader {
                 r.recovery = w
             } else if row.avgHrv != nil || row.restingHr != nil {
                 r.recovery = Formulas.recovery(hrv: row.avgHrv, restingHr: row.restingHr, respiratoryRate: row.respiratoryRate, baseline: baseline,
-                                               date: d, sleepScore: r.sleepScore, asleepMinutes: row.sleepMinutes).total
+                                               date: d, sleepScore: r.sleepScore, asleepMinutes: row.sleepMinutes,
+                                               skinTempDiff: skinDiffOf(d, nil, nil)).total
             }
             r.hrv = row.avgHrv; r.rhr = row.restingHr; r.resp = row.respiratoryRate
             r.sleepMinutes = row.sleepMinutes; r.efficiency = row.sleepEfficiencyPct
@@ -347,7 +355,9 @@ enum HomeDataLoader {
             if s.avgHrv != nil || s.restingHr != nil {
                 r.recovery = RecoveryCalculator.breakdown(nightlyHrv: s.avgHrv, restingHr: s.restingHr, baseline: baseline,
                                                           respiratoryRate: s.respiratoryRate, sleepScore: r.sleepScore,
-                                                          asleepMinutes: s.sleepMinutes).total
+                                                          asleepMinutes: s.sleepMinutes,
+                                                          skinTempDiff: skinDiffOf(date, s.stages?.startMillis ?? s.sleepStartMillis,
+                                                                                   s.stages?.endMillis ?? s.sleepEndMillis)).total
             }
             r.debt = debtAfter
             // VO2 máx estable: se recalcula solo los martes (o si nunca se ha calculado)

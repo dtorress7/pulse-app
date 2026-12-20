@@ -64,7 +64,7 @@ Peso/altura/edad/sexo → calorías (Mifflin + Keytel). Sexo → TRIMP. Recupera
 - Esfuerzo = TRIMP Banister con reserva de FC, sólo minutos con FC ≥ 45 % FCmáx → 4,14·ln(1+TRIMP/2,6), máx 21.
   Misma curva para día y actividades. Error vs WHOOP: fútbol 0,7, global 1,7 (173 entrenos).
 - **Recuperación (30/10)** = 44,89 + 39,11·(ln VFC − EWMA14) − 0,4969·(FCR − EWMA14) + 37,54·Φ((ln VFC − media 30 noches)/sd 30), redondeo, 1–99;
-  −12 por cada z>2 de respiración. El percentil (Φ) recoge que WHOOP satura en los extremos. 193 noches de WHOOP (export + API con decimales,
+  −14 si respiración ≥ +0,7 rpm Y temperatura ≥ +0,8 °C a la vez (20/12; antes −12 por cada z>2 de respiración). El percentil (Φ) recoge que WHOOP satura en los extremos. 193 noches de WHOOP (export + API con decimales,
   scratchpad rec30/a–e.py; línea base como BaselineProvider): validación cruzada 4,67 → 3,92, ±5 puntos 66 % → 72 %; por tiempo (ajuste hasta 14/09,
   prueba 46 noches) 4,57 → 4,07; con la VFC/FCR de PulseApp 23→30/10 5,6 → 4,1 (30/10: 76 → 81, WHOOP 84). Kotlin = Python (check/n30/R.kt, 3,88).
   Probado y descartado: otras EWMA (7/10/21/30), ventanas 60/90, z-score, sigmoide (4,55), percentil de rango (4,0–4,2, más ruidoso), dV², VFC absoluta,
@@ -1375,6 +1375,15 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   13→14/12 editada en las dos apps (WHOOP 00:12:56–09:15:42): PulseApp editada 00:12–09:16, 30/306/120/88 (W 22/318/120/82), VFC 65,0 (W 63,5), FCR 61 (60),
   resp 13,5 (13,6) → recuperación ≈ 37 (W 34). Sin editar empezaba 22:46. 12/12: PulseApp 22:58–08:49, VFC 79,2 (W 23:16–08:49, 74,7); 13/12 VFC 86,3 (86,7).
 
+- **19→20/12 (53.ª referencia, acostarse 03:34)**: WHOOP (API) 02:34:17Z–10:20:21Z (03:34–11:20), cama 7:46, 25/278/108/56, 6 despertares, 94,8 %,
+  VFC 74,76, FCR 61, resp 14,62 (+1,05 sobre su media de 30, la más alta), temp 34,69 (+0,98), SpO2 95,2, calificación 74 (81/34/95), recuperación 29.
+  Código real (check/n20d): 03:35–11:20, 15/271/127/52, dormido 450, VFC 73,7, FCR 62, resp 14,4 → el sueño cuadra. App 39 / 71 (81/35/96).
+  Con la VFC/FCR de WHOOP la fórmula da 47 (−18). **Castigo de respiración + temperatura (20/12, Android + iOS `Formulas.ILL_*` / `ill*`)**: 18/12 y 20/12
+  son las DOS únicas noches de 202 (export + API) con respiración ≥ +0,7 rpm Y temperatura ≥ +0,8 °C sobre sus 30 noches (errores −11 y −18); con solo
+  una de las dos (11 + 10 noches) error ≈ 0. Ahora −14 cuando coinciden (diferencia con `b.respMean` y `SkinTemp.deviation`; HomeData hoy y días pasados)
+  y se QUITA el castigo de −12 por z > 2 de respiración (con los valores de WHOOP empeoraba: 3,711 → 3,723; el nuevo 3,604). PROVISIONAL (2 noches).
+  Hoy: fórmula de la app 46 − 14 = 32 (W 29); antes 39 por el castigo viejo. Calificación con los 3 valores de WHOOP 71 (W 74). Monitor de salud de la app
+  1/4 con "alta > 61"/"bajo < 79" = versión sin los márgenes del 18/12 (con ellos 3/4: solo la respiración fuera; WHOOP 4/5 con la respiración en rojo).
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
