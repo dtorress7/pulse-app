@@ -53,6 +53,7 @@ class WhoopBackgroundService : Service() {
         const val ACTION_IMU_ON = "com.pulseapp.android.whoop.IMU_ON"
         const val ACTION_IMU_OFF = "com.pulseapp.android.whoop.IMU_OFF"
         const val ACTION_STOP = "com.pulseapp.android.whoop.STOP"
+        const val ACTION_PULSEGPS = "com.pulseapp.android.whoop.PULSEGPS"
 
         private const val PREFS = "pulseapp_whoop"
         private const val KEY_ADDRESS = "device_address"
@@ -215,6 +216,17 @@ class WhoopBackgroundService : Service() {
         enqueue(Op.Write(WhoopProtocol.buildCommand(cmd, seq, payload), label))
     }
 
+    // ---------- PulseGPS: si el móvil está en la WiFi del GPS, mandarle actividades y pulso ----------
+
+    private val pulseGpsTimer = object : Runnable {
+        override fun run() { pulseGpsTick(force = false); handler.postDelayed(this, 30_000) }
+    }
+
+    private fun pulseGpsTick(force: Boolean) {
+        PulseGpsSync.tick(this, scope, hrStore.getFile(), flush = { hrStore.flush() },
+            requestHistory = { handler.post { if (isReady() && !offloading) requestHistory() } }, force = force)
+    }
+
     // ---------- Ciclo de vida ----------
 
     override fun onCreate() {
@@ -227,6 +239,7 @@ class WhoopBackgroundService : Service() {
         processor = LiveHrProcessor(this, scope, hrStore.getFile()) { msg -> onActivitySaved?.invoke(msg); log("🏃 $msg") }
         createNotificationChannel()
         isRunning = true
+        handler.postDelayed(pulseGpsTimer, 5_000)
         registerReceiver(btStateReceiver, android.content.IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED))
         scope.launch {
             val profile = com.pulseapp.android.data.AppDatabase.getInstance(applicationContext).userProfileDao().getOnce()
@@ -251,6 +264,7 @@ class WhoopBackgroundService : Service() {
                 return START_NOT_STICKY
             }
             ACTION_HISTORY -> if (isReady()) { offloading = false; requestHistory() } else { log("⚠️ Aún no está conectada, lo pediré al conectar"); connect() }
+            ACTION_PULSEGPS -> { PulseGpsSync.forgetSent(this); pulseGpsTick(force = true); if (!isReady()) connect() }
             ACTION_IMU_ON -> {
                 getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(KEY_IMU, true).apply()
                 if (isReady()) startImu() else connect()

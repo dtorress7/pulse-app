@@ -28,6 +28,10 @@ targets:
         UIUserInterfaceStyle: Dark
         NSBluetoothAlwaysUsageDescription: "PulseApp se conecta por Bluetooth a tu WHOOP para leer tu pulso y tu historial."
         UIBackgroundModes: [bluetooth-central]
+        NSLocalNetworkUsageDescription: "PulseApp envía tus actividades y tu pulso al dispositivo PulseGPS por su WiFi (192.168.4.1)."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
