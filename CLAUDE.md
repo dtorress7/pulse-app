@@ -1384,6 +1384,14 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   y se QUITA el castigo de −12 por z > 2 de respiración (con los valores de WHOOP empeoraba: 3,711 → 3,723; el nuevo 3,604). PROVISIONAL (2 noches).
   Hoy: fórmula de la app 46 − 14 = 32 (W 29); antes 39 por el castigo viejo. Calificación con los 3 valores de WHOOP 71 (W 74). Monitor de salud de la app
   1/4 con "alta > 61"/"bajo < 79" = versión sin los márgenes del 18/12 (con ellos 3/4: solo la respiración fuera; WHOOP 4/5 con la respiración en rojo).
+- **20→21/12 (54.ª referencia)**: WHOOP (API) 22:39:30Z–06:49:58Z (23:39–07:49, fin con ms .000 = editado/"fin del sueño"), 22/292/118/58, 8 despertares,
+  95,5 %, VFC 122,38, FCR 55, resp 14,36 (+0,75 sobre su media de 30), temp 34,10 (+0,3), calificación 78 (89/48/96), recuperación 93. Código real (check/n21d):
+  23:37–07:49, 21/248/136/87, dormido 471 (W ~468), VFC 120,3, FCR 55, resp 14,7 → la noche cuadra. App (versión antigua) 90 (castigo viejo de respiración),
+  81 (90/65/95). Fórmula con la VFC/FCR de WHOOP 100,5 → 99 (W 93, −7); con la versión del 20/12 la app daría 99: el castigo nuevo NO salta (temp +0,3) y
+  eso cuadra con la regla (solo respiración alta → sin castigo en 11 noches del export), pero WHOOP sale −7 (en lo alto la fórmula se pasa, ya visto).
+  Tres noches seguidas con respiración alta (18, 20, 21/12: −11, −18, −7) → vigilar. **Regularidad 48 en WHOOP**: nuestra fórmula con SUS horas da 65 (las
+  7 noches anteriores 14–20/12 cuadran a ±4: 74/85/83/77/88/70/35 vs 75/84/83/81/90/71/34). Probado "consecutivas" y "todos los pares": peor en el resto.
+  Una sola noche rara → no se toca. Calificación con los 3 valores de WHOOP 76 (W 78).
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
