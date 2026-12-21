@@ -25,11 +25,13 @@ struct RootView: View {
         .preferredColorScheme(.dark)
         .onAppear {
             model.refresh()
+            PulseGpsSync.requestNotificationPermission()
+            PulseGpsSync.shared.tick(force: false)
             Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in AppModel.shared.refresh() }
         }
         .onChange(of: mgr.logVersion) { _ in model.refresh() }
         .onChange(of: scenePhase) { phase in
-            if phase == .active { model.refresh() }
+            if phase == .active { model.refresh(); PulseGpsSync.shared.tick(force: false) }
             if phase == .background { mgr.handler.flush() }
         }
     }

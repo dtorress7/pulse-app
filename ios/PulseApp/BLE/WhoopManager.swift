@@ -408,6 +408,7 @@ final class WhoopManager: NSObject, ObservableObject, CBCentralManagerDelegate, 
         let uuid: String = c.uuid == WhoopManager.hrMeasurement ? "00002a37" : String(c.uuid.uuidString.prefix(8)).lowercased()
         handler.handleNotification(uuid: uuid, data: [UInt8](data))
         tickOffload()
+        PulseGpsSync.shared.tick()   // ¿estamos en la WiFi de PulseGPS? (como mucho cada 30 s)
     }
 
     // ---------- Órdenes ----------

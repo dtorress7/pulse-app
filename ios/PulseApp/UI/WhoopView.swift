@@ -4,6 +4,7 @@ import SwiftUI
 /// Conexión con la WHOOP, modos experimentales, exportación y registro.
 struct WhoopView: View {
     @StateObject private var mgr = WhoopManager.shared
+    @StateObject private var gps = PulseGpsSync.shared
     @State private var imu = WhoopSettings.imuEnabled
     @State private var ack = WhoopSettings.ackMode
     @State private var logLines = ServiceLog.shared.snapshot(150)
@@ -15,6 +16,7 @@ struct WhoopView: View {
                 connectionCard
                 modesCard
                 dataCard
+                pulseGpsCard
                 exportCard
                 logCard
             }
@@ -92,6 +94,21 @@ struct WhoopView: View {
                 ListRow(title: "Pasos hoy", value: Fmt.thousands(Int64(mgr.stepsToday)))
                 Hairline()
                 ListRow(title: "Tamaño del registro de pulso", value: "\(mgr.hrLog.fileSize() / 1024) KB")
+            }
+        }
+    }
+
+    private var pulseGpsCard: some View {
+        return Card {
+            VStack(alignment: .leading, spacing: 10) {
+                CapsLabel(text: "PulseGPS")
+                Text(gps.status).font(Theme.text(14)).foregroundColor(Theme.textPrimary)
+                if let last = gps.lastSent {
+                    Text("Último envío: " + last).font(Theme.text(12)).foregroundColor(Theme.textSecondary)
+                }
+                action(gps.busy ? "Enviando…" : "Enviar a PulseGPS ahora", Theme.strainBlue) { gps.sendNow() }
+                Text("Automático: cuando el iPhone está en la WiFi «PulseGPS» (se enciende al acabar la sesión), PulseApp le manda tus actividades de ese tramo y tu pulso. Lo verás en la web de PulseGPS.")
+                    .font(Theme.text(11)).foregroundColor(Theme.textSecondary)
             }
         }
     }

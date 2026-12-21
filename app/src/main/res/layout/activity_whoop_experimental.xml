@@ -151,6 +151,27 @@
             android:textColor="@color/text_primary" />
 
 
+        <TextView style="@style/TitleLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:layout_marginStart="4dp" android:text="PulseGPS" />
+
+        <TextView
+            android:id="@+id/pulseGpsStatus"
+            style="@style/Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layout_marginStart="4dp"
+            android:text="Automático: cuando el móvil está en la WiFi «PulseGPS» (se enciende al acabar la sesión), PulseApp le manda tus actividades de ese tramo y tu pulso." />
+
+        <TextView
+            android:id="@+id/pulseGpsButton"
+            style="@style/PillButton"
+            android:layout_width="match_parent"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_secondary"
+            android:text="Enviar a PulseGPS ahora"
+            android:textColor="@color/text_primary" />
+
+
         <TextView style="@style/TitleLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:layout_marginStart="4dp" android:text="Registro" />
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp">

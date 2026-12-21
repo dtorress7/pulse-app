@@ -91,6 +91,9 @@ class WhoopExperimentalActivity : AppCompatActivity() {
         findViewById<View>(R.id.reconnectButton).setOnClickListener {
             if (ensurePermissions()) WhoopBackgroundService.start(this)
         }
+        findViewById<View>(R.id.pulseGpsButton).setOnClickListener {
+            if (ensurePermissions()) WhoopBackgroundService.start(this, WhoopBackgroundService.ACTION_PULSEGPS)
+        }
         findViewById<View>(R.id.historyRequestButton).setOnClickListener {
             if (ensurePermissions()) WhoopBackgroundService.start(this, WhoopBackgroundService.ACTION_HISTORY)
         }
@@ -162,6 +165,11 @@ class WhoopExperimentalActivity : AppCompatActivity() {
     }
 
     private fun refresh() {
+        findViewById<android.widget.TextView>(R.id.pulseGpsStatus).text = buildString {
+            append(PulseGpsSync.status)
+            PulseGpsSync.lastSent?.let { append("\nÚltimo envío: ").append(it) }
+            if (PulseGpsSync.busy) append("\nEnviando…")
+        }
         val st = WhoopBackgroundService.state
         val running = WhoopBackgroundService.isRunning
         statusText.text = if (running) st else "Desconectado"
