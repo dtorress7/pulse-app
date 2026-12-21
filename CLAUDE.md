@@ -1392,6 +1392,10 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   Tres noches seguidas con respiración alta (18, 20, 21/12: −11, −18, −7) → vigilar. **Regularidad 48 en WHOOP**: nuestra fórmula con SUS horas da 65 (las
   7 noches anteriores 14–20/12 cuadran a ±4: 74/85/83/77/88/70/35 vs 75/84/83/81/90/71/34). Probado "consecutivas" y "todos los pares": peor en el resto.
   Una sola noche rara → no se toca. Calificación con los 3 valores de WHOOP 76 (W 78).
+  **Respiración sola (21/12, a petición del usuario)**: 203 noches, 12 con respiración ≥ +0,6 sin temperatura: errores +6/+1/−1/+1/0/+3/−1/−0,5/−6/−1/+4/−7,5
+  (media ≈ 0) → castigos por respiración sola (umbral 0,5–0,7, 3–10 puntos) empeoran todos (3,62 → 3,63–3,69). IA de WHOOP: puede influir, sin regla publicada
+  ni penalización acumulativa. CANDIDATO sin aplicar: respiración ≥ +0,7 dos noches seguidas → −8 (3,62 → 3,59) = solo lo apoya el 21/12 (una noche;
+  el 3/8 con +0,65 no penaliza). Si se repite, aplicar. Fórmula ≥ 95 con valores de WHOOP: 17/11, 4/12, 7/12, 19/12 cuadran (±1,3) → no es sesgo en lo alto.
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
