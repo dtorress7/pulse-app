@@ -557,10 +557,12 @@ enum Formulas {
     /// 2.º escalón (10/12, igual que Android): desde el 1/12 la fórmula sale −4,6 de media frente a WHOOP (10 noches). Solo la fórmula general.
     static let recWhoopStep2 = 4.6
     static let recWhoopStep2Since = "2026-12-01"
+    /// Fin (22/12, igual que Android): 21 y 22/12 con el escalón −6 y −6, sin él −3 y −1 → hasta el 19/12.
+    static let recWhoopStep2Until = "2026-12-19"
     static func recoveryStep(_ date: String?) -> Double {
         let d = date ?? TimeUtil.dayKey(TimeUtil.nowMillis())
         if inStepWindow(d) { return recWhoopStep }
-        return d >= recWhoopStep2Since ? recWhoopStep2 : 0
+        return (d >= recWhoopStep2Since && d <= recWhoopStep2Until) ? recWhoopStep2 : 0
     }
 
     /// Coeficientes [base, VFC, FCR, percentil]: los personales del export de WHOOP si mejoran a los generales (RecoveryCalibration).

@@ -730,9 +730,14 @@ object Formulas {
      *  media −4,6), la misma huella que el del 10–22/11. Abierto hasta que WHOOP lo quite (entonces se pone la fecha de fin). Solo la fórmula general. */
     const val REC_WHOOP_STEP2 = 4.6
     const val REC_WHOOP_STEP2_SINCE = "2026-12-01"
+    /** Fin (22/12): con la VFC/FCR de WHOOP y el escalón, 1–17/12 −1…+4 (MAE 1,2) pero 21 y 22/12 −6 y −6; sin él −3 y −1.
+     *  Con el castigo de respiración + temperatura (18 y 20/12), error 18–22/12 según el último día con escalón: 17/12 13, 18–19/12 8,
+     *  20/12 12, 21/12 15, sin fin 20 (suma de errores) → hasta el 19/12. Igual que el del 10–22/11, empieza y acaba de golpe. */
+    const val REC_WHOOP_STEP2_UNTIL = "2026-12-19"
     fun recoveryStep(date: String?): Double {
         val d = date ?: java.time.LocalDate.now().toString()
-        return if (inStepWindow(d)) REC_WHOOP_STEP else if (d >= REC_WHOOP_STEP2_SINCE) REC_WHOOP_STEP2 else 0.0
+        return if (inStepWindow(d)) REC_WHOOP_STEP
+            else if (d >= REC_WHOOP_STEP2_SINCE && d <= REC_WHOOP_STEP2_UNTIL) REC_WHOOP_STEP2 else 0.0
     }
 
     /** Coeficientes de la recuperación [base, VFC, FCR, percentil]: los personales del export de WHOOP si mejoran a los generales. */

@@ -1396,6 +1396,12 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   (media ≈ 0) → castigos por respiración sola (umbral 0,5–0,7, 3–10 puntos) empeoran todos (3,62 → 3,63–3,69). IA de WHOOP: puede influir, sin regla publicada
   ni penalización acumulativa. CANDIDATO sin aplicar: respiración ≥ +0,7 dos noches seguidas → −8 (3,62 → 3,59) = solo lo apoya el 21/12 (una noche;
   el 3/8 con +0,65 no penaliza). Si se repite, aplicar. Fórmula ≥ 95 con valores de WHOOP: 17/11, 4/12, 7/12, 19/12 cuadran (±1,3) → no es sesgo en lo alto.
+- **21→22/12 (55.ª referencia) y FIN del 2.º escalón (22/12, Android + iOS `REC_WHOOP_STEP2_UNTIL` / `recWhoopStep2Until` "2026-12-19")**: WHOOP (API)
+  22:22:11Z–07:06:55Z (23:22–08:06), 21/273/104/127, 14 despertares, 96,4 %, VFC 101,47, FCR 57, resp 14,06 (+0,43), temp 32,86, calificación 84 (98,6/64/96),
+  recuperación 76. Código real (check/n22d): 23:22–08:06 exacto, 33/312/117/62 (REM −65), dormido 491, VFC 99,5, FCR 57, resp 14,1. Calificación con los
+  3 valores de WHOOP 83,9 (W 84). Recuperación con la VFC/FCR de WHOOP: con escalón 82 (−6), sin él 77 (−1); 21/12 99/96 (W 93). 1–17/12 con escalón MAE 1,2.
+  Suma de errores 18–22/12 (con el castigo resp+temp) según el último día con escalón: 17/12 13 · 18–19/12 8 · 20/12 12 · 21/12 15 · nunca 20 → hasta el 19/12.
+  Con 2–3 noches de apoyo (20 depende del castigo provisional); si vuelven noches a −4/−6 sin escalón, revisar. App con la VFC de hoy: 80 → ~75 (W 76).
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
