@@ -1583,3 +1583,9 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
   Con su VFC/FCR la fórmula da 99 (W 98; tope arriba). La calificación nueva con los 3 valores de WHOOP da 85 exacto (editada); la diferencia de la app
   (83) es horas 94 vs 96 y eficiencia 90 vs 92. Sin editar, monitor de salud: resp 14,1 "alta > 13,6" en PulseApp y verde en WHOOP (su rango acaba en 13,7,
   el nuestro en 13,6: nuestra respiración sale ~0,2 baja) → borde, no se toca. Sin cambio de código.
+- **22→23/12 (56.ª referencia)**: WHOOP (API) 21:35:39Z–06:44:48Z (22:35–07:44, fin con ms .000 = pulsado/editado), 53/290/109/98, 8 despertares, 90,3 %,
+  VFC 135,33, FCR 52, resp 13,65, calificación 85 (regularidad 66), recuperación 96. Código real (check/n23d): 22:28–07:44, 31/374/76/75, dormido 525, VFC 129,8,
+  FCR 53, resp 13,8. Inicio −7: tumbado quieto desde las 22:28 con pulso 52–56 (= dormido) → no se distingue. Fórmula con la VFC/FCR de WHOOP 99 (W 96; sin
+  escalón ya), con las nuestras 97. Calificación con sus 3 valores 84 (W 85). Profundo −33. Sin cambio de fórmulas.
+  **Exportar últimos 3 días (iOS `Core/RecentExport.swift`, Mi WHOOP → Exportar)**: hr_log ya ~160 MB; "Preparar últimos 3 días" copia el final de hr_log
+  (HrLog.offsetBefore desde las 00:00 de hace 3 días) y motion_minutes de esos días a hr_log_ultimos.csv / motion_minutes_ultimos.csv (≈ 15 MB + 0,5 MB). Basta para el arnés.

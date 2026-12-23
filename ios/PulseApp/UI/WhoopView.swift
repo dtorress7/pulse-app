@@ -8,6 +8,8 @@ struct WhoopView: View {
     @State private var imuSaver = WhoopSettings.imuSaver
     @State private var ack = WhoopSettings.ackMode
     @State private var logLines = ServiceLog.shared.snapshot(150)
+    @State private var recentFiles: [URL] = []
+    @State private var preparingRecent = false
     @State private var showClear = false
     @State private var testTick = 0
     @State private var alarm = WhoopSettings.alarmEnabled
@@ -215,6 +217,35 @@ struct WhoopView: View {
                 CapsLabel(text: "Exportar")
                 Text("Los archivos también están en la app Archivos → En mi iPhone → PulseApp.")
                     .font(Theme.text(11)).foregroundColor(Theme.textSecondary)
+                // 23/12: solo los últimos 3 días de pulso y movimiento (el hr_log entero pesa ~160 MB)
+                if recentFiles.isEmpty {
+                    Button {
+                        preparingRecent = true
+                        DispatchQueue.global(qos: .userInitiated).async {
+                            let files = RecentExport.make()
+                            DispatchQueue.main.async { recentFiles = files; preparingRecent = false }
+                        }
+                    } label: {
+                        HStack {
+                            Image(systemName: "clock.arrow.circlepath")
+                            Text(preparingRecent ? "Preparando…" : "Preparar últimos \(RecentExport.days) días (pulso y movimiento)").font(Theme.text(14))
+                            Spacer()
+                        }
+                        .foregroundColor(Theme.strainBlue)
+                    }
+                    .disabled(preparingRecent)
+                } else {
+                    ShareLink(items: recentFiles) {
+                        HStack {
+                            Image(systemName: "square.and.arrow.up")
+                            Text("Compartir últimos \(RecentExport.days) días (\(recentFiles.count) archivos)").font(Theme.text(14))
+                            Spacer()
+                        }
+                        .foregroundColor(Theme.strainBlue)
+                    }
+                    Button("Volver a preparar") { recentFiles = [] }
+                        .font(Theme.text(11)).foregroundColor(Theme.textSecondary)
+                }
                 if existing.isEmpty {
                     EmptyNote(text: "Aún no hay archivos.")
                 } else {
