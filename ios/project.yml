@@ -24,6 +24,8 @@ targets:
       path: Config/Info.plist
       properties:
         CFBundleDisplayName: PulseApp
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen:
           UIColorName: LaunchBackground
           UIImageName: LaunchLogo
