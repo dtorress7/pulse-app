@@ -7,6 +7,9 @@ on:
       - 'ios/**'
       - '.github/workflows/build-ios.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -78,6 +81,7 @@ jobs:
             -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION="1.0.${{ github.run_number }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             build 2>&1 | tee build.log
 
       - name: Mostrar errores de compilación
@@ -99,6 +103,39 @@ jobs:
         with:
           name: PulseApp-ipa
           path: ios/PulseApp.ipa
+
+      # 24/12: fuente de SideStore. Cada compilación de la rama sube el .ipa a la release fija "sidestore"
+      # junto con apps.json; en SideStore (Sources) se añade una vez la URL de apps.json y las versiones nuevas
+      # salen como actualización en My Apps.
+      - name: Publicar en la fuente de SideStore
+        if: github.ref == 'refs/heads/ios-whoop-ui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.run_number }}
+        run: |
+          set -e
+          REPO="$GITHUB_REPOSITORY"
+          TAG=sidestore
+          BASE="https://github.com/$REPO/releases/download/$TAG"
+          gh release view "$TAG" -R "$REPO" >/dev/null 2>&1 || \
+            gh release create "$TAG" -R "$REPO" --target "$GITHUB_SHA" --latest=false \
+              --title "PulseApp para SideStore" \
+              --notes "Fuente de SideStore: añade $BASE/apps.json en SideStore → Sources."
+          cp PulseApp.ipa "PulseApp-$N.ipa"
+          cp PulseApp/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png icon.png
+          NOTE="$(git rev-parse --short HEAD) · $(git log -1 --format=%s | cut -c1-120)"
+          python3 Tools/make_source.py build/Build/Products/Release-iphoneos/PulseApp.app/Info.plist \
+            "PulseApp-$N.ipa" "$N" "$BASE" "$BASE/apps.json" "$NOTE" > apps.json
+          cat apps.json
+          gh release upload "$TAG" -R "$REPO" --clobber "PulseApp-$N.ipa" icon.png
+          gh release upload "$TAG" -R "$REPO" --clobber apps.json
+          # deja solo los 3 .ipa más recientes
+          gh release view "$TAG" -R "$REPO" --json assets -q '.assets[].name' | grep -E '^PulseApp-[0-9]+\.ipa$' | \
+            sort -t- -k2 -n > ipas.txt || true
+          TOTAL=$(wc -l < ipas.txt | tr -d ' ')
+          if [ "$TOTAL" -gt 3 ]; then
+            head -n $((TOTAL - 3)) ipas.txt | while read -r old; do gh release delete-asset "$TAG" "$old" -R "$REPO" -y; done
+          fi
 
       - name: Subir registro de compilación
         if: always()

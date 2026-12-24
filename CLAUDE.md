@@ -1592,3 +1592,14 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
 - **23→24/12 (57.ª referencia)**: WHOOP (API) 22:01:36Z–07:09:12Z (23:01–08:09), 37/311/105/95, 8 despertares, 93,2 %, VFC 83,50, FCR 59, resp 13,91,
   calificación 90 (regularidad 78), recuperación 52. Código real (check/n24d): 22:59–08:12, 27/352/128/46, dormido 526, VFC 82,4, FCR 59, resp 13,5.
   Fórmula con la VFC/FCR de WHOOP 51 (W 52, sin escalón), con las nuestras 49. Calificación con sus 3 valores 90 (= W). REM −49 / profundo +23. Sin cambios.
+- **Instalar y renovar en iPhone con SideStore (24/12)**: funciona en el iPhone del usuario (iOS 27.2.1, SideStore 0.7.0 estable instalada con iloader).
+  Problemas y arreglos: (1) "rppairing UDID not found" → iloader Delete Stored Pairing + Manage Pairing File → Place; (2) iniciar sesión daba
+  401 PTM/TK y luego -45063 = fallo de Apple con el anisette "en el dispositivo" (SideStore#1789) → User Customizations: On-Device Anisette OFF,
+  servidor SideStore (New) con Auto Rotation OFF, Anisette Client Configuration → Fetch → Save as Overrides (el de abajo), Reset adi.pb, cerrar y entrar;
+  (3) PulseApp instalada con iloader NO sale en SideStore → instalarla desde SideStore (+ → .ipa) con PulseApp CERRADA (si está abierta, por el
+  Bluetooth en segundo plano, `installIpa` por instproxy se queda colgado sin error). Mismo App ID com.pulseapp.ios.F28GC9MCKG → conserva los datos.
+  Renovar con PulseApp abierta sí funciona (5 s, solo perfil). Atajo 4:30 diario: Enable LocalDevVPN → Refresh All Apps. Amigos: misma cuenta del usuario
+  (su PulseApp ya está firmada con ella → no pierden datos); OJO cuenta gratuita: límite de dispositivos registrados (~3 por semana).
+  **Fuente de SideStore** (build-ios.yml, `ios/Tools/make_source.py`): cada compilación de ios-whoop-ui lleva versión 1.0.<run_number> (build = run_number)
+  y sube PulseApp-<N>.ipa + icon.png + apps.json a la release fija `sidestore` (quedan los 3 últimos .ipa). URL para SideStore → Sources:
+  https://github.com/dtorress7/pulse-app/releases/download/sidestore/apps.json
