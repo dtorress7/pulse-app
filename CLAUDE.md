@@ -1589,3 +1589,6 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
   escalón ya), con las nuestras 97. Calificación con sus 3 valores 84 (W 85). Profundo −33. Sin cambio de fórmulas.
   **Exportar últimos 3 días (iOS `Core/RecentExport.swift`, Mi WHOOP → Exportar)**: hr_log ya ~160 MB; "Preparar últimos 3 días" copia el final de hr_log
   (HrLog.offsetBefore desde las 00:00 de hace 3 días) y motion_minutes de esos días a hr_log_ultimos.csv / motion_minutes_ultimos.csv (≈ 15 MB + 0,5 MB). Basta para el arnés.
+- **23→24/12 (57.ª referencia)**: WHOOP (API) 22:01:36Z–07:09:12Z (23:01–08:09), 37/311/105/95, 8 despertares, 93,2 %, VFC 83,50, FCR 59, resp 13,91,
+  calificación 90 (regularidad 78), recuperación 52. Código real (check/n24d): 22:59–08:12, 27/352/128/46, dormido 526, VFC 82,4, FCR 59, resp 13,5.
+  Fórmula con la VFC/FCR de WHOOP 51 (W 52, sin escalón), con las nuestras 49. Calificación con sus 3 valores 90 (= W). REM −49 / profundo +23. Sin cambios.
