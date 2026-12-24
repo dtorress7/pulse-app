@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel  # 24/12: los Mac arm64 de GitHub no tenían hueco; volver a macos-15 si este falla
     defaults:
       run:
         working-directory: ios
