@@ -1603,3 +1603,5 @@ Copiado de capturas reales de la app de WHOOP del usuario (Inicio entero, Monito
   **Fuente de SideStore** (build-ios.yml, `ios/Tools/make_source.py`): cada compilación de ios-whoop-ui lleva versión 1.0.<run_number> (build = run_number)
   y sube PulseApp-<N>.ipa + icon.png + apps.json a la release fija `sidestore` (quedan los 3 últimos .ipa). URL para SideStore → Sources:
   https://github.com/dtorress7/pulse-app/releases/download/sidestore/apps.json
+  Funciona desde la compilación 135 (24/12): hizo falta CFBundleVersion/ShortVersionString = $(CURRENT_PROJECT_VERSION)/$(MARKETING_VERSION) en
+  project.yml y el CI de iOS va en `macos-15-intel` (los Mac arm64 de GitHub se quedaban sin hueco: "job was not acquired"; tarda ~25 min).
