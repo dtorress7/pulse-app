@@ -1402,6 +1402,21 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   3 valores de WHOOP 83,9 (W 84). Recuperación con la VFC/FCR de WHOOP: con escalón 82 (−6), sin él 77 (−1); 21/12 99/96 (W 93). 1–17/12 con escalón MAE 1,2.
   Suma de errores 18–22/12 (con el castigo resp+temp) según el último día con escalón: 17/12 13 · 18–19/12 8 · 20/12 12 · 21/12 15 · nunca 20 → hasta el 19/12.
   Con 2–3 noches de apoyo (20 depende del castigo provisional); si vuelven noches a −4/−6 sin escalón, revisar. App con la VFC de hoy: 80 → ~75 (W 76).
+- **24→25/12 (58.ª, Nochebuena, acostarse 04:35)**: WHOOP (API) 03:35:37Z–11:53:32Z (04:35–12:53), 36/243/108/111, 92,9 %, VFC 82,36, FCR 60, resp 13,54,
+  calificación 75 (regularidad 17), recuperación 49. Código real (check/n26d, hr_log_ultimos + motion_minutes_ultimos): 04:36–12:54, 18/275/121/84, VFC 82,6, FCR 61,
+  resp 13,2. Fórmula con la VFC/FCR de WHOOP 50 (W 49), con las nuestras 50.
+- **25→26/12 (59.ª)**: WHOOP (API) 22:35:52Z–07:55:06Z (23:35–08:55), 27/337/126/69, 8 despertares, 95,2 %, VFC 91,67, FCR 57, resp 13,65, calificación 78
+  (regularidad 36; con sus 3 valores la fórmula da 79), recuperación 57. Código real: 23:11–08:55, 29/335/101/119, dormido 555 (W 532), VFC 89,9, FCR 58, resp 13,8.
+  Inicio −24: 23:11–23:32 quieto en la cama (giro 1,4 con 4 roces de 3–6 °/s, pulso 59–69), vuelta 23:33–35 (pulso 79) y quieto desde 23:36 (WHOOP 23:35:52);
+  el despertar de 3 min no llega a los 5 de `trimBounds` → sin cambio (una noche). Recuperación: con la VFC/FCR de WHOOP la fórmula da 64 (W 57, −7), app ≈ 62.
+  Sin castigo resp+temp (resp +0,15). Tras dos noches muy irregulares (regularidad 17 y 36): vigilar si WHOOP castiga eso (probado antes con regularidad sola: no).
+- **Batería "modo como WHOOP" (25–26/12, PARA UNA FUTURA MEJORA, a petición del usuario)**: con PulseApp la pulsera dura ~6 días y con solo WHOOP ~14 porque PulseApp pide
+  pulso en directo (orden 3) 24 h y movimiento en bruto (100 Hz). Plan: sin movimiento en bruto (minutos de movimiento sacados del historial v18: [41] f32 nivel de
+  actividad por segundo + gravedad @45/49/53; comprobado check/bat/parse.py + cmp.py con whoop_history_raw de 26–30/10 y 17–19/11: minutos quietos iguales en el
+  98,9 % / 99,1 %, log act vs log giro r 0,96–0,98, giro ≈ 440·act^1,138), pulso en directo solo con la app abierta, historial cada 15 min, y si el historial no trae RR
+  en la última hora volver a encender el directo (el 14/10 sin la app de WHOOP el historial vino sin RR; con ella 48 % de segundos). Recalibrar la VFC (+2 ms con RR del
+  historial). Validar sueño/fases/VFC y medir band_battery.csv.
+
 ## Actividades como WHOOP (20/10, Android + iOS)
 Referencia: entrenamiento funcional 19/10 con la pulsera en PulseApp y WHOOP a la vez. WHOOP: 18:16–18:54 (38:59), detectado solo,
 esfuerzo 11,5, 271 kcal, FC media 127 (la media aritmética de esos segundos es 133: WHOOP no usa la media simple), máx 170,
