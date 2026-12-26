@@ -1410,6 +1410,9 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   Inicio −24: 23:11–23:32 quieto en la cama (giro 1,4 con 4 roces de 3–6 °/s, pulso 59–69), vuelta 23:33–35 (pulso 79) y quieto desde 23:36 (WHOOP 23:35:52);
   el despertar de 3 min no llega a los 5 de `trimBounds` → sin cambio (una noche). Recuperación: con la VFC/FCR de WHOOP la fórmula da 64 (W 57, −7), app ≈ 62.
   Sin castigo resp+temp (resp +0,15). Tras dos noches muy irregulares (regularidad 17 y 36): vigilar si WHOOP castiga eso (probado antes con regularidad sola: no).
+  Usuario: se acostó 23:35 y editó en PulseApp → código real editado 23:35–08:56, 26/319/97/119, VFC 91,0, FCR 57 (= WHOOP) → app 66 (fórmula con base de
+  WHOOP 63; el resto, la línea base propia). IA de WHOOP: no confirma castigo por irregularidad. Comprobado con el export (check/irr): 9 noches con esa y la
+  anterior a < 45 % de regularidad → error de la fórmula −1,4 de media (−10…+3), o sea WHOOP NO baja por eso. 26/12 = ruido de WHOOP, sin cambio.
 - **Batería "modo como WHOOP" (25–26/12, PARA UNA FUTURA MEJORA, a petición del usuario)**: con PulseApp la pulsera dura ~6 días y con solo WHOOP ~14 porque PulseApp pide
   pulso en directo (orden 3) 24 h y movimiento en bruto (100 Hz). Plan: sin movimiento en bruto (minutos de movimiento sacados del historial v18: [41] f32 nivel de
   actividad por segundo + gravedad @45/49/53; comprobado check/bat/parse.py + cmp.py con whoop_history_raw de 26–30/10 y 17–19/11: minutos quietos iguales en el
