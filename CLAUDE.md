@@ -1413,6 +1413,20 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   Usuario: se acostó 23:35 y editó en PulseApp → código real editado 23:35–08:56, 26/319/97/119, VFC 91,0, FCR 57 (= WHOOP) → app 66 (fórmula con base de
   WHOOP 63; el resto, la línea base propia). IA de WHOOP: no confirma castigo por irregularidad. Comprobado con el export (check/irr): 9 noches con esa y la
   anterior a < 45 % de regularidad → error de la fórmula −1,4 de media (−10…+3), o sea WHOOP NO baja por eso. 26/12 = ruido de WHOOP, sin cambio.
+- **26→27/12 (60.ª, noche corta 21:21–03:44) y 27→28/12 (61.ª)**: WHOOP (API) 26→27 21:21:50–03:44:35, 12/266/83/22, VFC 100,89, FCR 60, resp 14,71,
+  temp 34,84, calificación 70 (regularidad 29), recuperación 60; 27→28 22:38:02–07:58:03, 21/275/142/122, 6 despertares, 96,2 %, VFC 101,55, FCR 58,
+  resp 13,55, calificación 78 (regularidad 45), recuperación 66. Código real (check/n28d): 26→27 21:30–03:45, 11/234/91/39, VFC 97,5, FCR 59, resp 14,85.
+  Fórmula con la VFC/FCR de WHOOP: 27/12 73 (W 60) → con el castigo resp+temp (+1,2 rpm, ~+1,0 °C) 59 = 3.ª noche que lo apoya; 28/12 74 (W 66, −8);
+  26/12 −7. Vigilar: si siguen −7/−8, escalón negativo desde el 26/12.
+  **Movimiento perdido 00:55–06:30 y 06:36–07:58 del 28/12**: el pulso en directo (RR con decimales) se corta a las 00:55 y el pulso de la noche llega
+  después del historial (RR enteros) → iOS volvió a cerrar o dormir la app (como 3/12 y 9/12); falta whoop_service_log/informe de Análisis para la causa.
+  Sin movimiento (28 % de la ventana) `stageNight` daba null → noche solo por pulso: 22:32–08:09, despierto 75, 87 %, sin fases, VFC 107,3.
+  **Arreglo (Android + iOS `SleepStager.fillMotionGaps`, `MOTION_GAP_FILL_MIN` 30 / `MOTION_GAP_FILL_HR` 5)**: hueco ≥ 30 min entre dos minutos con
+  movimiento y con la mediana del pulso ≤ la de la ventana + 5 → minutos quietos (giro 1,4, 0 pasos). 28/12 → 22:37–07:58, 21/285/142/113, VFC 102,0
+  (W 101,5), FCR 58. 21 noches de diciembre quitando el movimiento de inicio + 2 h a fin − 80 min (check/gap28/run.py): mismos inicio/fin y FCR,
+  VFC ±0,9 ms, despierto −17 min de media. Sin la condición del pulso, 8/11 alargaba el fin 09:53 → 10:24 (sofá 10:23–11:02 sin el móvil, pulso 78);
+  con ella las 46 noches 16/10→30/11 y las 24 de diciembre idénticas. También en noches editadas (9/12 tenía un hueco 05:27–07:51). Test de iOS en
+  tests/stager. `night_recalc_v32` / iOS 32.
 - **Batería "modo como WHOOP" (25–26/12, PARA UNA FUTURA MEJORA, a petición del usuario)**: con PulseApp la pulsera dura ~6 días y con solo WHOOP ~14 porque PulseApp pide
   pulso en directo (orden 3) 24 h y movimiento en bruto (100 Hz). Plan: sin movimiento en bruto (minutos de movimiento sacados del historial v18: [41] f32 nivel de
   actividad por segundo + gravedad @45/49/53; comprobado check/bat/parse.py + cmp.py con whoop_history_raw de 26–30/10 y 17–19/11: minutos quietos iguales en el

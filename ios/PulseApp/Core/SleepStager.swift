@@ -184,7 +184,8 @@ enum SleepStager {
         // 22/11: noche editada a mano → exactamente ese tramo en cama, sin buscar límites ni recortar
         if let ed = SleepEdits.find(motionFile.deletingLastPathComponent(), startMillis, endMillis) {
             let lo = ed.startMillis / 60_000, hi = ed.endMillis / 60_000
-            let motion = normalizeGyro(MotionTracker.readMinutes(motionFile), ed.startMillis, ed.endMillis)
+            let motion = fillMotionGaps(normalizeGyro(MotionTracker.readMinutes(motionFile), ed.startMillis, ed.endMillis),
+                                        ed.startMillis, ed.endMillis) { hrLog.readings(from: ed.startMillis, to: ed.endMillis) }
                 .filter { $0.minuteStartUnix / 60 >= lo && $0.minuteStartUnix / 60 <= hi }
             let computed = motion.isEmpty ? nil : stage(startMillis: ed.startMillis, endMillis: ed.endMillis,
                                                         readings: hrLog.readings(from: ed.startMillis, to: ed.endMillis), motion: motion, forced: true)
@@ -197,7 +198,9 @@ enum SleepStager {
         let end0 = cap ?? endMillis
         var rawMotion = MotionTracker.readMinutes(motionFile)
         if let c = cap { rawMotion = rawMotion.filter { $0.minuteStartUnix * 1000 < c } }
-        let allMotion = normalizeGyro(rawMotion, startMillis, end0)
+        let allMotion = fillMotionGaps(normalizeGyro(rawMotion, startMillis, end0), startMillis, end0) {
+            hrLog.readings(from: startMillis, to: end0)
+        }
         let (start, end) = motionBounds(startMillis, end0, allMotion)
         let lo = start / 60_000, hi = end / 60_000
         let motion = allMotion.filter { $0.minuteStartUnix / 60 >= lo && $0.minuteStartUnix / 60 <= hi }
@@ -210,6 +213,32 @@ enum SleepStager {
         cacheKey = key; cacheValue = computed
         cacheLock.unlock()
         return computed
+    }
+
+    /// Huecos de movimiento en mitad de la noche (28/12, igual que Android `fillMotionGaps`): si iOS cierra la app, el pulso vuelve con
+    /// el historial de la pulsera pero el movimiento no. Un hueco ≥ 30 min entre dos minutos grabados, con la mediana del pulso ≤ la de
+    /// la ventana + 5, se rellena con minutos quietos (giro 1,4, 0 pasos). 27→28/12: 22:37–07:57, VFC 102,0 (WHOOP 22:38–07:58, 101,5).
+    static let motionGapFillMin: Int64 = 30, motionGapFillHr = 5
+    static func fillMotionGaps(_ motion: [MotionMinute], _ startMillis: Int64, _ endMillis: Int64,
+                               _ hr: () -> [HrReading]) -> [MotionMinute] {
+        let a = startMillis / 60_000, b = endMillis / 60_000
+        let mins = motion.map { $0.minuteStartUnix / 60 }.filter { $0 >= a && $0 <= b }.sorted()
+        let gaps = mins.count < 2 ? [] : (1..<mins.count).filter { mins[$0] - mins[$0 - 1] - 1 >= motionGapFillMin }
+        if gaps.isEmpty { return motion }
+        let readings = hr()
+        func median(_ v: [Int]) -> Int? { let s = v.sorted(); return s.isEmpty ? nil : s[s.count / 2] }
+        guard let all = median(readings.map { $0.bpm }) else { return motion }
+        var add: [MotionMinute] = []
+        for i in gaps {
+            let g0 = (mins[i - 1] + 1) * 60_000, g1 = mins[i] * 60_000
+            guard let m = median(readings.filter { $0.timeMillis >= g0 && $0.timeMillis < g1 }.map { $0.bpm }) else { continue }
+            if m > all + motionGapFillHr { continue }
+            for k in (mins[i - 1] + 1)..<mins[i] {
+                add.append(MotionMinute(minuteStartUnix: k * 60, seconds: 60, steps: 0, enmoMg: 17, gyroDps: gyroFloorRef,
+                                        stillSecs: 60, gravX: 0, gravY: 0, gravZ: 0))
+            }
+        }
+        return add.isEmpty ? motion : (motion + add).sorted { $0.minuteStartUnix < $1.minuteStartUnix }
     }
 
     /// Suelo del giroscopio de cada pulsera (21/11, igual que Android `normalizeGyro`): quieta, la pulsera del usuario marca ~1,4 °/s y la

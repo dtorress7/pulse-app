@@ -54,4 +54,19 @@ for n in nights {
         if !ok2 { bad += 1 }
     }
 }
+// 28/12: huecos de movimiento (igual que Android fillMotionGaps): 60 min sin movimiento con pulso de dormido → se rellenan 60;
+// con el pulso del hueco a 80 (despierto, sin el móvil) → nada
+do {
+    let base: Int64 = 1_798_000_000 / 60 * 60
+    let mm = (Array(0..<60) + Array(120..<180)).map { MotionMinute(minuteStartUnix: base + Int64($0) * 60, seconds: 60, steps: 0, enmoMg: 0,
+        gyroDps: 1.4, stillSecs: 60, gravX: 0, gravY: 0, gravZ: 0) }
+    func hr(_ gapBpm: Int) -> [HrReading] { (0..<(180 * 60)).map { i in
+        HrReading(timeMillis: (base + Int64(i)) * 1000, bpm: (i >= 3600 && i < 7200) ? gapBpm : 56, rr: []) } }
+    let s0 = base * 1000, e0 = (base + 180 * 60) * 1000
+    let a = SleepStager.fillMotionGaps(mm, s0, e0) { hr(56) }.count - mm.count
+    let b = SleepStager.fillMotionGaps(mm, s0, e0) { hr(80) }.count - mm.count
+    let ok = a == 60 && b == 0
+    print("::notice::Huecos de movimiento: rellenados \(a) (60) y \(b) (0) \(ok ? "OK" : "DISTINTO")")
+    if !ok { bad += 1 }
+}
 if bad > 0 { print("::error::El recorte/fases de la noche en Swift no coincide con Android en \(bad) noches"); exit(1) }

@@ -140,7 +140,7 @@ object SleepStager {
     private fun computeNight(hrFile: File, motionFile: File, startMillis0: Long, endMillis0: Long): Result? {
         // 22/11: noche editada a mano → exactamente ese tramo en cama, sin buscar límites ni recortar
         SleepEdits.find(hrFile.parentFile ?: File("."), startMillis0, endMillis0)?.let { ed ->
-            val motion = normalizeGyro(MotionTracker.readMinutes(motionFile), ed.startMillis, ed.endMillis)
+            val motion = fillMotionGaps(normalizeGyro(MotionTracker.readMinutes(motionFile), ed.startMillis, ed.endMillis), ed.startMillis, ed.endMillis) { parseHr(hrFile, ed.startMillis, ed.endMillis) }
                 .filter { it.minuteStartUnix / 60 in (ed.startMillis / 60_000L)..(ed.endMillis / 60_000L) }
             if (motion.isEmpty()) return null
             return stage(ed.startMillis, ed.endMillis, parseHr(hrFile, ed.startMillis, ed.endMillis), motion, forced = true)
@@ -150,7 +150,7 @@ object SleepStager {
         val cap = SleepEdits.capFor(hrFile.parentFile ?: File("."), startMillis0, endMillis0)
         val end0 = cap ?: endMillis0
         val rawMotion = MotionTracker.readMinutes(motionFile).let { m -> if (cap == null) m else m.filter { it.minuteStartUnix * 1000L < cap } }
-        val allMotion = normalizeGyro(rawMotion, startMillis0, end0)
+        val allMotion = fillMotionGaps(normalizeGyro(rawMotion, startMillis0, end0), startMillis0, end0) { parseHr(hrFile, startMillis0, end0) }
         val (startMillis, endMillis) = motionBounds(startMillis0, end0, allMotion)
         val motion = allMotion.filter { it.minuteStartUnix / 60 in (startMillis / 60_000L)..(endMillis / 60_000L) }
         if (motion.isEmpty()) return null
@@ -164,6 +164,35 @@ object SleepStager {
      * contaban como quietud (19→20/11 de Pablo: 01:32–10:02 frente a WHOOP 02:44–10:02). Suelo = percentil 10 del giro en los
      * minutos quietos (≥ 50 s, 0 pasos) de la ventana; si se aleja más de 0,3 de 1,4, se desplaza todo el giro para que su suelo sea 1,4.
      */
+    /**
+     * Huecos de movimiento en mitad de la noche (28/12). Si iOS cierra la app o se pierde el directo, el pulso se recupera después del
+     * historial de la pulsera pero el movimiento NO (27→28/12: sin movimiento 00:55–06:30 → sin fases, noche solo por pulso, VFC 107 vs
+     * WHOOP 101,5). Un hueco ≥ [MOTION_GAP_FILL_MIN] min ENTRE dos minutos con movimiento se rellena con minutos quietos (giro en el suelo
+     * 1,4, 0 pasos): el pulso sigue marcando los despertares. 27→28/12: 22:37–07:57, 21/285/142/112, VFC 102,0 (WHOOP 22:38–07:58,
+     * 21/275/142/122, 101,5). 21 noches de diciembre quitando el movimiento de inicio + 2 h a fin − 80 min: mismos inicio/fin y FCR,
+     * VFC ±0,9 ms de media (antes: ninguna noche); despierto −17 min de media (sin movimiento se ven menos despertares).
+     * Solo si el pulso del hueco es de dormido: mediana ≤ la de toda la ventana + [MOTION_GAP_FILL_HR] (8/11: en el sofá 10:23–11:02
+     * sin el móvil, pulso 78 frente a 62 de la noche → no se rellena; 28/12 56 frente a 58). 46 noches 16/10→30/11 con todo el
+     * movimiento: idénticas. El final (movimiento que va por detrás del pulso) no se toca: solo huecos entre dos minutos grabados.
+     */
+    fun fillMotionGaps(motion: List<MotionMinute>, startMillis: Long, endMillis: Long, hr: () -> List<HrReading>): List<MotionMinute> {
+        val a = startMillis / 60_000L; val b = endMillis / 60_000L
+        val mins = motion.map { it.minuteStartUnix / 60 }.filter { it in a..b }.sorted()
+        val gaps = (1 until mins.size).filter { mins[it] - mins[it - 1] - 1 >= MOTION_GAP_FILL_MIN }
+        if (gaps.isEmpty()) return motion
+        val readings = hr()
+        fun median(v: List<Int>) = v.sorted().let { if (it.isEmpty()) null else it[it.size / 2] }
+        val all = median(readings.map { it.bpm }) ?: return motion
+        val add = ArrayList<MotionMinute>()
+        for (i in gaps) {
+            val g0 = (mins[i - 1] + 1) * 60_000L; val g1 = mins[i] * 60_000L
+            val m = median(readings.filter { it.timeMillis in g0 until g1 }.map { it.bpm }) ?: continue
+            if (m > all + MOTION_GAP_FILL_HR) continue
+            for (k in mins[i - 1] + 1 until mins[i]) add.add(MotionMinute(k * 60, 60, 0, 17f, GYRO_FLOOR_REF, 60, 0f, 0f, 0f))
+        }
+        return if (add.isEmpty()) motion else (motion + add).sortedBy { it.minuteStartUnix }
+    }
+
     fun normalizeGyro(motion: List<MotionMinute>, startMillis: Long, endMillis: Long): List<MotionMinute> {
         val a = startMillis / 60_000L; val b = endMillis / 60_000L
         val g = motion.filter { it.minuteStartUnix / 60 in a..b && it.stillSecs >= 50 && it.steps == 0 }.map { it.gyroDps }.sorted()
@@ -472,6 +501,8 @@ object SleepStager {
     private const val ONGOING_MIN = 5
     private const val MOTION_LAG_MAX = 60L
     private const val GYRO_FLOOR_REF = 1.4f
+    const val MOTION_GAP_FILL_MIN = 30
+    const val MOTION_GAP_FILL_HR = 5
     private const val GYRO_FLOOR_TOL = 0.3f
     private const val GYRO_FLOOR_MIN_N = 60
     private const val NAP_MIN_MINUTES = 20
