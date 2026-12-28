@@ -58,10 +58,19 @@ for n in nights {
 // con el pulso del hueco a 80 (despierto, sin el móvil) → nada
 do {
     let base: Int64 = 1_798_000_000 / 60 * 60
-    let mm = (Array(0..<60) + Array(120..<180)).map { MotionMinute(minuteStartUnix: base + Int64($0) * 60, seconds: 60, steps: 0, enmoMg: 0,
-        gyroDps: 1.4, stillSecs: 60, gravX: 0, gravY: 0, gravZ: 0) }
-    func hr(_ gapBpm: Int) -> [HrReading] { (0..<(180 * 60)).map { i in
-        HrReading(timeMillis: (base + Int64(i)) * 1000, bpm: (i >= 3600 && i < 7200) ? gapBpm : 56, rr: []) } }
+    var mm: [MotionMinute] = []
+    for i in 0..<180 where i < 60 || i >= 120 {
+        mm.append(MotionMinute(minuteStartUnix: base + Int64(i) * 60, seconds: 60, steps: 0, enmoMg: 0,
+                               gyroDps: 1.4, stillSecs: 60, gravX: 0, gravY: 0, gravZ: 0))
+    }
+    func hr(_ gapBpm: Int) -> [HrReading] {
+        var out: [HrReading] = []
+        for i in 0..<(180 * 60) {
+            let inGap = i >= 3600 && i < 7200
+            out.append(HrReading(timeMillis: (base + Int64(i)) * 1000, bpm: inGap ? gapBpm : 56, rr: []))
+        }
+        return out
+    }
     let s0 = base * 1000, e0 = (base + 180 * 60) * 1000
     let a = SleepStager.fillMotionGaps(mm, s0, e0) { hr(56) }.count - mm.count
     let b = SleepStager.fillMotionGaps(mm, s0, e0) { hr(80) }.count - mm.count
