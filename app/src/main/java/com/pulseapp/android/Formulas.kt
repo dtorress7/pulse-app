@@ -734,10 +734,15 @@ object Formulas {
      *  Con el castigo de respiración + temperatura (18 y 20/12), error 18–22/12 según el último día con escalón: 17/12 13, 18–19/12 8,
      *  20/12 12, 21/12 15, sin fin 20 (suma de errores) → hasta el 19/12. Igual que el del 10–22/11, empieza y acaba de golpe. */
     const val REC_WHOOP_STEP2_UNTIL = "2026-12-19"
+    /** 3.er escalón, hacia ABAJO (29/12): desde el 26/12, con la VFC/FCR EXACTAS de WHOOP la fórmula sale +7, (+13 → −1 con el castigo
+     *  de respiración + temperatura del 27/12), +8, +8 → −7,7 (media de las 3 noches sin señales de enfermedad). Abierto hasta que WHOOP lo quite. */
+    const val REC_WHOOP_STEP3 = -7.7
+    const val REC_WHOOP_STEP3_SINCE = "2026-12-26"
     fun recoveryStep(date: String?): Double {
         val d = date ?: java.time.LocalDate.now().toString()
         return if (inStepWindow(d)) REC_WHOOP_STEP
-            else if (d >= REC_WHOOP_STEP2_SINCE && d <= REC_WHOOP_STEP2_UNTIL) REC_WHOOP_STEP2 else 0.0
+            else if (d >= REC_WHOOP_STEP2_SINCE && d <= REC_WHOOP_STEP2_UNTIL) REC_WHOOP_STEP2
+            else if (d >= REC_WHOOP_STEP3_SINCE) REC_WHOOP_STEP3 else 0.0
     }
 
     /** Coeficientes de la recuperación [base, VFC, FCR, percentil]: los personales del export de WHOOP si mejoran a los generales. */

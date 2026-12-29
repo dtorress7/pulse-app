@@ -1427,6 +1427,12 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   VFC ±0,9 ms, despierto −17 min de media. Sin la condición del pulso, 8/11 alargaba el fin 09:53 → 10:24 (sofá 10:23–11:02 sin el móvil, pulso 78);
   con ella las 46 noches 16/10→30/11 y las 24 de diciembre idénticas. También en noches editadas (9/12 tenía un hueco 05:27–07:51). Test de iOS en
   tests/stager. `night_recalc_v32` / iOS 32.
+- **28→29/12 (62.ª) y 3.er escalón de WHOOP, hacia ABAJO (29/12, Android + iOS `Formulas.REC_WHOOP_STEP3` −7,7 desde "2026-12-26", `recoveryStep`)**:
+  WHOOP (API) 23:50:06–07:59:50 (inicio .000 = editado), 15/257/123/95, 98,2 %, VFC 96,29, FCR 58, resp 14,03, temp 34,79, calificación 79 (regularidad 56),
+  recuperación 60. Código real (check/n29d): 23:50–08:00, 8/272/124/86, dormido 482, VFC 95,9, FCR 58, resp 13,8 → la noche cuadra. App (versión 28/12) 69.
+  Con la VFC/FCR EXACTAS de WHOOP la fórmula sale 26/12 +7, 27/12 +13 (−1 con el castigo resp+temp), 28/12 +8, 29/12 +8 → −7,7 = media de las 3 noches sin
+  señales de enfermedad (aviso de la tarea programada del 27 y 28/12). Con el escalón: 26 0, 28 +1, 29 0, PERO 27/12 −9 (escalón + castigo se pasan: sin
+  castigo +5) → una noche; vigilar si el castigo de −14 es demasiado con el escalón. 29/12 con nuestra VFC ≈ 60–62 (W 60). Abierto: cuando WHOOP lo quite, fecha de fin.
 - **Batería "modo como WHOOP" (25–26/12, PARA UNA FUTURA MEJORA, a petición del usuario)**: con PulseApp la pulsera dura ~6 días y con solo WHOOP ~14 porque PulseApp pide
   pulso en directo (orden 3) 24 h y movimiento en bruto (100 Hz). Plan: sin movimiento en bruto (minutos de movimiento sacados del historial v18: [41] f32 nivel de
   actividad por segundo + gravedad @45/49/53; comprobado check/bat/parse.py + cmp.py con whoop_history_raw de 26–30/10 y 17–19/11: minutos quietos iguales en el

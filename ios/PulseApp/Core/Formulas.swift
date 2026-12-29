@@ -559,10 +559,15 @@ enum Formulas {
     static let recWhoopStep2Since = "2026-12-01"
     /// Fin (22/12, igual que Android): 21 y 22/12 con el escalón −6 y −6, sin él −3 y −1 → hasta el 19/12.
     static let recWhoopStep2Until = "2026-12-19"
+    /// 3.er escalón, hacia abajo (29/12, igual que Android): desde el 26/12 la fórmula sale +7, +8, +8 frente a WHOOP (27/12 cuadra con el
+    /// castigo de respiración + temperatura) → −7,7. Abierto.
+    static let recWhoopStep3 = -7.7
+    static let recWhoopStep3Since = "2026-12-26"
     static func recoveryStep(_ date: String?) -> Double {
         let d = date ?? TimeUtil.dayKey(TimeUtil.nowMillis())
         if inStepWindow(d) { return recWhoopStep }
-        return (d >= recWhoopStep2Since && d <= recWhoopStep2Until) ? recWhoopStep2 : 0
+        if d >= recWhoopStep2Since && d <= recWhoopStep2Until { return recWhoopStep2 }
+        return d >= recWhoopStep3Since ? recWhoopStep3 : 0
     }
 
     /// Coeficientes [base, VFC, FCR, percentil]: los personales del export de WHOOP si mejoran a los generales (RecoveryCalibration).
