@@ -1433,6 +1433,12 @@ Maqueta aprobada: artefacto "PulseApp rediseño" (Inicio, Sueño, Esfuerzo, Salu
   Con la VFC/FCR EXACTAS de WHOOP la fórmula sale 26/12 +7, 27/12 +13 (−1 con el castigo resp+temp), 28/12 +8, 29/12 +8 → −7,7 = media de las 3 noches sin
   señales de enfermedad (aviso de la tarea programada del 27 y 28/12). Con el escalón: 26 0, 28 +1, 29 0, PERO 27/12 −9 (escalón + castigo se pasan: sin
   castigo +5) → una noche; vigilar si el castigo de −14 es demasiado con el escalón. 29/12 con nuestra VFC ≈ 60–62 (W 60). Abierto: cuando WHOOP lo quite, fecha de fin.
+- **29→30/12, 30→31/12 y 31/12→1/1 (63.ª–65.ª)**: WHOOP (API) 30/12 22:24:35–06:56:10, 50/307/86/69, VFC 89,61, FCR 59, resp 13,89, temp 35,68, rec 52 ·
+  31/12 21:02:00–07:25:36, 18/338/123/144, VFC 83,52, FCR 60, resp 13,49, rec 47 · 1/1 00:18:46–07:40:29, 20/221/126/75, VFC 71,65, FCR 61, resp 13,83, rec 31;
+  siesta 1/1 16:24–17:27. Código real (check/n01j): 30/12 22:25–06:56, 31/291/113/76, VFC 84,9, FCR 60 · 31/12 21:02–07:30, 52/338/106/132, VFC 85,6, FCR 60 ·
+  1/1 00:19–07:38, 18/233/133/55, VFC 72,7, FCR 62; siesta con la regla de la app 16:21–17:28. **El 3.er escalón (−7,7) se confirma con noches nuevas**: con la
+  VFC/FCR de WHOOP 30/12 51 (W 52; sin escalón +7), 31/12 43 (47; +4), 1/1 29 (31; +6). Con nuestra VFC 44/46/30 → falla el 30/12 (−8) por la VFC (−4,7).
+  31/12 despierto +34 (una noche). Sin cambio de código.
 - **Batería "modo como WHOOP" (25–26/12, PARA UNA FUTURA MEJORA, a petición del usuario)**: con PulseApp la pulsera dura ~6 días y con solo WHOOP ~14 porque PulseApp pide
   pulso en directo (orden 3) 24 h y movimiento en bruto (100 Hz). Plan: sin movimiento en bruto (minutos de movimiento sacados del historial v18: [41] f32 nivel de
   actividad por segundo + gravedad @45/49/53; comprobado check/bat/parse.py + cmp.py con whoop_history_raw de 26–30/10 y 17–19/11: minutos quietos iguales en el
